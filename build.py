@@ -25,7 +25,7 @@ import os
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(HERE, "data", "snapshot-2026-12-15.json")
+DATA_FILE = os.path.join(HERE, "data", "snapshot-2026-12-16.json")
 OUT_FILE = os.path.join(HERE, "index.html")
 
 
