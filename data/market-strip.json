@@ -1,0 +1,26 @@
+{
+ "asOf": "2026-12-16",
+ "items": [
+  {
+   "label": "S&P 500",
+   "value": 6974.08,
+   "changePct": 1.1695159998657,
+   "asOf": "2026-12-16",
+   "fmt": "index"
+  },
+  {
+   "label": "Nasdaq Composite",
+   "value": 23448.5,
+   "changePct": 1.4804033509341785,
+   "asOf": "2026-12-16",
+   "fmt": "index"
+  },
+  {
+   "label": "VIX",
+   "value": 23.49,
+   "changePct": -7.519684551564687,
+   "asOf": "2026-12-16",
+   "fmt": "vix"
+  }
+ ]
+}
