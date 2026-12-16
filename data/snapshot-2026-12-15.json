@@ -1,0 +1,2502 @@
+{
+ "snapshot": {
+  "asOfDate": "2026-12-15",
+  "marketMood": {
+   "asOf": "2026-12-15",
+   "components": [
+    {
+     "label": "Social Sentiment",
+     "phase": "Neutral",
+     "value": 53.2
+    },
+    {
+     "label": "Market Direction",
+     "phase": "Extreme Fear",
+     "value": 2.2
+    },
+    {
+     "label": "Risk Appetite",
+     "phase": "Extreme Fear",
+     "value": 9.3
+    },
+    {
+     "label": "Social Momentum",
+     "phase": "Extreme Fear",
+     "value": 7.7
+    },
+    {
+     "label": "S&P 500 Trend",
+     "phase": "Extreme Fear",
+     "value": 9.3
+    },
+    {
+     "label": "Options Flow",
+     "phase": "Anxiety",
+     "value": 34.5
+    }
+   ],
+   "coolestSector": "Consumer Staples 15.1 (Fear)",
+   "hottestSector": "Communication Services 30.6 (Anxiety)",
+   "phase": "Fear",
+   "score": 20.4,
+   "trend": "cooling",
+   "weeklyChange": -10.2
+  },
+  "sentiAsOf": "2026-12-15",
+  "sessionLabel": "Close \u00b7 Tue, Dec 15, 2026",
+  "tickers": [
+   {
+    "buyCount": 10,
+    "companyName": "Applied Materials, Inc.",
+    "consensus": "Buy",
+    "dataAvailable": true,
+    "dayChangePct": -2.40186,
+    "dividendYieldPct": 0.7065798090511152,
+    "epsGrowthPct": 45.92422502870264,
+    "grossMarginPct": 49.98838762120421,
+    "history": [
+     {
+      "close": 516.89,
+      "date": "2026-07-27"
+     },
+     {
+      "close": 476.46,
+      "date": "2026-07-28"
+     },
+     {
+      "close": 436.45,
+      "date": "2026-07-29"
+     },
+     {
+      "close": 501.77,
+      "date": "2026-07-30"
+     },
+     {
+      "close": 507.67,
+      "date": "2026-07-31"
+     },
+     {
+      "close": 518.21,
+      "date": "2026-08-03"
+     },
+     {
+      "close": 546.62,
+      "date": "2026-08-04"
+     },
+     {
+      "close": 534.24,
+      "date": "2026-08-05"
+     },
+     {
+      "close": 527.48,
+      "date": "2026-08-06"
+     },
+     {
+      "close": 539.14,
+      "date": "2026-08-07"
+     },
+     {
+      "close": 522.12,
+      "date": "2026-08-10"
+     },
+     {
+      "close": 525.61,
+      "date": "2026-08-11"
+     },
+     {
+      "close": 548.15,
+      "date": "2026-08-12"
+     },
+     {
+      "close": 534.54,
+      "date": "2026-08-13"
+     },
+     {
+      "close": 507.18,
+      "date": "2026-08-14"
+     },
+     {
+      "close": 535.31,
+      "date": "2026-08-17"
+     },
+     {
+      "close": 514.33,
+      "date": "2026-08-18"
+     },
+     {
+      "close": 496.17,
+      "date": "2026-08-19"
+     },
+     {
+      "close": 496.21,
+      "date": "2026-08-20"
+     },
+     {
+      "close": 492.32,
+      "date": "2026-08-21"
+     },
+     {
+      "close": 484.19,
+      "date": "2026-08-24"
+     },
+     {
+      "close": 480.04,
+      "date": "2026-08-25"
+     },
+     {
+      "close": 479.76,
+      "date": "2026-08-26"
+     },
+     {
+      "close": 482.36,
+      "date": "2026-08-27"
+     },
+     {
+      "close": 461.67,
+      "date": "2026-08-28"
+     },
+     {
+      "close": 458.39,
+      "date": "2026-08-31"
+     },
+     {
+      "close": 441.85,
+      "date": "2026-09-01"
+     },
+     {
+      "close": 438.46,
+      "date": "2026-09-02"
+     },
+     {
+      "close": 435.91,
+      "date": "2026-09-03"
+     },
+     {
+      "close": 454.71,
+      "date": "2026-09-04"
+     },
+     {
+      "close": 472.79,
+      "date": "2026-09-08"
+     },
+     {
+      "close": 468.85,
+      "date": "2026-09-09"
+     },
+     {
+      "close": 454.01,
+      "date": "2026-09-10"
+     },
+     {
+      "close": 456.49,
+      "date": "2026-09-11"
+     },
+     {
+      "close": 424.21,
+      "date": "2026-09-14"
+     },
+     {
+      "close": 421.17,
+      "date": "2026-09-15"
+     },
+     {
+      "close": 415.38,
+      "date": "2026-09-16"
+     },
+     {
+      "close": 417.4,
+      "date": "2026-09-17"
+     },
+     {
+      "close": 444.57,
+      "date": "2026-09-18"
+     },
+     {
+      "close": 464.24,
+      "date": "2026-09-21"
+     },
+     {
+      "close": 472.46,
+      "date": "2026-09-22"
+     },
+     {
+      "close": 474.38,
+      "date": "2026-09-23"
+     },
+     {
+      "close": 474.25,
+      "date": "2026-09-24"
+     },
+     {
+      "close": 485,
+      "date": "2026-09-25"
+     },
+     {
+      "close": 486.76,
+      "date": "2026-09-28"
+     },
+     {
+      "close": 512.01,
+      "date": "2026-09-29"
+     },
+     {
+      "close": 511.38,
+      "date": "2026-09-30"
+     },
+     {
+      "close": 529.3,
+      "date": "2026-10-01"
+     },
+     {
+      "close": 540.04,
+      "date": "2026-10-02"
+     },
+     {
+      "close": 542.28,
+      "date": "2026-10-05"
+     },
+     {
+      "close": 530.27,
+      "date": "2026-10-06"
+     },
+     {
+      "close": 520.65,
+      "date": "2026-10-07"
+     },
+     {
+      "close": 509.57,
+      "date": "2026-10-08"
+     },
+     {
+      "close": 507.03,
+      "date": "2026-10-09"
+     },
+     {
+      "close": 497.53,
+      "date": "2026-10-12"
+     },
+     {
+      "close": 464.24,
+      "date": "2026-10-13"
+     },
+     {
+      "close": 446.63,
+      "date": "2026-10-14"
+     },
+     {
+      "close": 430.01,
+      "date": "2026-10-15"
+     },
+     {
+      "close": 409.29,
+      "date": "2026-10-16"
+     },
+     {
+      "close": 413.11,
+      "date": "2026-10-19"
+     },
+     {
+      "close": 404.98,
+      "date": "2026-10-20"
+     },
+     {
+      "close": 408.94,
+      "date": "2026-10-21"
+     },
+     {
+      "close": 375.58,
+      "date": "2026-10-22"
+     },
+     {
+      "close": 377.24,
+      "date": "2026-10-23"
+     },
+     {
+      "close": 387.59,
+      "date": "2026-10-26"
+     },
+     {
+      "close": 395.93,
+      "date": "2026-10-27"
+     },
+     {
+      "close": 416,
+      "date": "2026-10-28"
+     },
+     {
+      "close": 421.66,
+      "date": "2026-10-29"
+     },
+     {
+      "close": 390.09,
+      "date": "2026-10-30"
+     },
+     {
+      "close": 374.53,
+      "date": "2026-11-02"
+     },
+     {
+      "close": 381.92,
+      "date": "2026-11-03"
+     },
+     {
+      "close": 369.4,
+      "date": "2026-11-04"
+     },
+     {
+      "close": 319.25,
+      "date": "2026-11-05"
+     },
+     {
+      "close": 332.72,
+      "date": "2026-11-06"
+     },
+     {
+      "close": 370.55,
+      "date": "2026-11-09"
+     },
+     {
+      "close": 372.53,
+      "date": "2026-11-10"
+     },
+     {
+      "close": 395.08,
+      "date": "2026-11-11"
+     },
+     {
+      "close": 380.95,
+      "date": "2026-11-12"
+     },
+     {
+      "close": 370.5,
+      "date": "2026-11-13"
+     },
+     {
+      "close": 350.25,
+      "date": "2026-11-16"
+     },
+     {
+      "close": 349.23,
+      "date": "2026-11-17"
+     },
+     {
+      "close": 352.3,
+      "date": "2026-11-18"
+     },
+     {
+      "close": 338.93,
+      "date": "2026-11-19"
+     },
+     {
+      "close": 302.63,
+      "date": "2026-11-20"
+     },
+     {
+      "close": 346.87,
+      "date": "2026-11-23"
+     },
+     {
+      "close": 323.76,
+      "date": "2026-11-24"
+     },
+     {
+      "close": 311.18,
+      "date": "2026-11-25"
+     },
+     {
+      "close": 322.04,
+      "date": "2026-11-27"
+     },
+     {
+      "close": 331.63,
+      "date": "2026-11-30"
+     },
+     {
+      "close": 345.56,
+      "date": "2026-12-01"
+     },
+     {
+      "close": 331.23,
+      "date": "2026-12-02"
+     },
+     {
+      "close": 344.08,
+      "date": "2026-12-03"
+     },
+     {
+      "close": 321.6,
+      "date": "2026-12-04"
+     },
+     {
+      "close": 312.06,
+      "date": "2026-12-07"
+     },
+     {
+      "close": 316.38,
+      "date": "2026-12-08"
+     },
+     {
+      "close": 325.98,
+      "date": "2026-12-09"
+     },
+     {
+      "close": 296.9,
+      "date": "2026-12-10"
+     },
+     {
+      "close": 309.87,
+      "date": "2026-12-11"
+     },
+     {
+      "close": 297.27,
+      "date": "2026-12-14"
+     },
+     {
+      "close": 290.13,
+      "date": "2026-12-15"
+     }
+    ],
+    "holdCount": 1,
+    "marketCap": 228369322174.23,
+    "netMarginPct": 29.286419322998313,
+    "news": [
+     {
+      "date": "2026-12-11",
+      "source": "Drillr news",
+      "summary": "Applied Materials reported strong fiscal 2026 revenue and earnings growth, repurchased $3.18 billion in shares, maintained its $0.53 quarterly dividend, and saw its stock fluctuate in recent trading.",
+      "title": "Applied Materials\u2019 Fiscal 2026 Results and Share Performance",
+      "url": "https://www.semiconductor-digest.com/applies-materials-introduces-veritysem-20-adds-intel-to-epic-center-partnerships/"
+     },
+     {
+      "date": "2026-11-12",
+      "source": "Drillr news",
+      "summary": "Applied Materials opened its 600,000-square-foot EPIC semiconductor R&D center in Sunnyvale and announced four new partnerships, bringing its total announced EPIC engagements to 15.",
+      "title": "Applied Materials Opens $5 Billion Silicon Valley EPIC Center",
+      "url": "https://www.globenewswire.com/news-release/2026/11/12/3402149/0/en/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results.html"
+     },
+     {
+      "date": "2026-11-13",
+      "source": "Drillr news",
+      "summary": "Applied Materials posted record semiconductor systems sales, sharply higher earnings and strong adjusted results, beat expectations, and issued an upbeat first-quarter outlook.",
+      "title": "Applied Materials Reports Record Fourth-Quarter Results",
+      "url": "https://www.semiconductor-digest.com/applies-materials-introduces-veritysem-20-adds-intel-to-epic-center-partnerships/"
+     }
+    ],
+    "peFwd": 14.946695117917796,
+    "peTtm": 22.826907946498817,
+    "price": 290.13,
+    "ptConsensus": 554.13,
+    "ptHigh": 640,
+    "ptLow": 470,
+    "return1m": -15.951463240542472,
+    "return1y": 13.730489877916874,
+    "return3m": -29.129953295777355,
+    "return5d": -6.953663316265246,
+    "return6m": -48.19351319008148,
+    "returnYtd": 14.54920424919257,
+    "revenueGrowthPct": 21.42554991539763,
+    "roleLabel": "Satellite holding \u00b7 Fidelity brokerage",
+    "rsi": 38.87114178082987,
+    "sellCount": 0,
+    "senti": {
+     "covered": true,
+     "dimensions": [
+      {
+       "label": "Crowd sentiment",
+       "percentile": 56
+      },
+      {
+       "label": "Smart money",
+       "percentile": 36
+      },
+      {
+       "label": "Options positioning",
+       "percentile": 1
+      },
+      {
+       "label": "Analysts",
+       "percentile": 75
+      },
+      {
+       "label": "Fundamentals",
+       "percentile": 96
+      },
+      {
+       "label": "Earnings",
+       "percentile": 34
+      },
+      {
+       "label": "Technicals",
+       "percentile": 25
+      }
+     ],
+     "insiderBuyDollars": 0,
+     "insiderSellDollars": 0,
+     "insiderTxCount": null,
+     "lastEpsSurprisePct": 2.46,
+     "nextEarningsDate": "2027-02-11",
+     "nextEarningsTiming": null,
+     "nextEpsEstimate": 4.35,
+     "optionsIvRank": 55,
+     "optionsMaxPain": 340,
+     "optionsPutCall": 2.36,
+     "optionsSentiment": -0.89,
+     "ratingAsOf": "2026-12-15",
+     "ratingLetter": "C",
+     "ratingPercentile": 48.9,
+     "ratingScore": 37.4,
+     "scoreAvg30d": 3.3,
+     "scoreLabel": "Neutral",
+     "scoreLatest": 18.6,
+     "scoreTrend": "warming",
+     "sentimentAvg30d": 0.16,
+     "sentimentLabel": "positive",
+     "sentimentLatest": 0.44,
+     "topSignal": "AMAT sentiment reads bullish (0.33) while the share price fell 4.1% on Dec 14"
+    },
+    "sma200": 444.0772500000001,
+    "sma50": 375.958,
+    "ticker": "AMAT",
+    "totalAnalysts": 11,
+    "unavailableNote": null
+   },
+   {
+    "buyCount": null,
+    "companyName": "VanEck Semiconductor ETF",
+    "consensus": null,
+    "dataAvailable": true,
+    "dayChangePct": -1.31845,
+    "dividendYieldPct": null,
+    "epsGrowthPct": null,
+    "grossMarginPct": null,
+    "history": [
+     {
+      "close": 548.55,
+      "date": "2026-07-27"
+     },
+     {
+      "close": 529.6,
+      "date": "2026-07-28"
+     },
+     {
+      "close": 504.22,
+      "date": "2026-07-29"
+     },
+     {
+      "close": 538.9,
+      "date": "2026-07-30"
+     },
+     {
+      "close": 540.53,
+      "date": "2026-07-31"
+     },
+     {
+      "close": 545.46,
+      "date": "2026-08-03"
+     },
+     {
+      "close": 575.71,
+      "date": "2026-08-04"
+     },
+     {
+      "close": 569.7,
+      "date": "2026-08-05"
+     },
+     {
+      "close": 571.48,
+      "date": "2026-08-06"
+     },
+     {
+      "close": 582.7,
+      "date": "2026-08-07"
+     },
+     {
+      "close": 569.41,
+      "date": "2026-08-10"
+     },
+     {
+      "close": 572.93,
+      "date": "2026-08-11"
+     },
+     {
+      "close": 584.83,
+      "date": "2026-08-12"
+     },
+     {
+      "close": 589.12,
+      "date": "2026-08-13"
+     },
+     {
+      "close": 587.82,
+      "date": "2026-08-14"
+     },
+     {
+      "close": 594.07,
+      "date": "2026-08-17"
+     },
+     {
+      "close": 569.77,
+      "date": "2026-08-18"
+     },
+     {
+      "close": 560.92,
+      "date": "2026-08-19"
+     },
+     {
+      "close": 562.65,
+      "date": "2026-08-20"
+     },
+     {
+      "close": 560.42,
+      "date": "2026-08-21"
+     },
+     {
+      "close": 546.8,
+      "date": "2026-08-24"
+     },
+     {
+      "close": 555.82,
+      "date": "2026-08-25"
+     },
+     {
+      "close": 555.77,
+      "date": "2026-08-26"
+     },
+     {
+      "close": 573,
+      "date": "2026-08-27"
+     },
+     {
+      "close": 553.11,
+      "date": "2026-08-28"
+     },
+     {
+      "close": 556.63,
+      "date": "2026-08-31"
+     },
+     {
+      "close": 545.22,
+      "date": "2026-09-01"
+     },
+     {
+      "close": 550.48,
+      "date": "2026-09-02"
+     },
+     {
+      "close": 552.6,
+      "date": "2026-09-03"
+     },
+     {
+      "close": 567.01,
+      "date": "2026-09-04"
+     },
+     {
+      "close": 573.73,
+      "date": "2026-09-08"
+     },
+     {
+      "close": 574.29,
+      "date": "2026-09-09"
+     },
+     {
+      "close": 560.28,
+      "date": "2026-09-10"
+     },
+     {
+      "close": 568.53,
+      "date": "2026-09-11"
+     },
+     {
+      "close": 541.5,
+      "date": "2026-09-14"
+     },
+     {
+      "close": 542.11,
+      "date": "2026-09-15"
+     },
+     {
+      "close": 545.56,
+      "date": "2026-09-16"
+     },
+     {
+      "close": 560.61,
+      "date": "2026-09-17"
+     },
+     {
+      "close": 573,
+      "date": "2026-09-18"
+     },
+     {
+      "close": 596.03,
+      "date": "2026-09-21"
+     },
+     {
+      "close": 607.46,
+      "date": "2026-09-22"
+     },
+     {
+      "close": 601.41,
+      "date": "2026-09-23"
+     },
+     {
+      "close": 600.52,
+      "date": "2026-09-24"
+     },
+     {
+      "close": 606.56,
+      "date": "2026-09-25"
+     },
+     {
+      "close": 600.01,
+      "date": "2026-09-28"
+     },
+     {
+      "close": 606.9,
+      "date": "2026-09-29"
+     },
+     {
+      "close": 609,
+      "date": "2026-09-30"
+     },
+     {
+      "close": 617.81,
+      "date": "2026-10-01"
+     },
+     {
+      "close": 630.6,
+      "date": "2026-10-02"
+     },
+     {
+      "close": 633.9,
+      "date": "2026-10-05"
+     },
+     {
+      "close": 632.5,
+      "date": "2026-10-06"
+     },
+     {
+      "close": 625.03,
+      "date": "2026-10-07"
+     },
+     {
+      "close": 607.27,
+      "date": "2026-10-08"
+     },
+     {
+      "close": 603.33,
+      "date": "2026-10-09"
+     },
+     {
+      "close": 590.99,
+      "date": "2026-10-12"
+     },
+     {
+      "close": 588.12,
+      "date": "2026-10-13"
+     },
+     {
+      "close": 564.74,
+      "date": "2026-10-14"
+     },
+     {
+      "close": 558.84,
+      "date": "2026-10-15"
+     },
+     {
+      "close": 539.79,
+      "date": "2026-10-16"
+     },
+     {
+      "close": 548.46,
+      "date": "2026-10-19"
+     },
+     {
+      "close": 546.36,
+      "date": "2026-10-20"
+     },
+     {
+      "close": 556.7,
+      "date": "2026-10-21"
+     },
+     {
+      "close": 523.35,
+      "date": "2026-10-22"
+     },
+     {
+      "close": 527.2,
+      "date": "2026-10-23"
+     },
+     {
+      "close": 541.62,
+      "date": "2026-10-26"
+     },
+     {
+      "close": 557.98,
+      "date": "2026-10-27"
+     },
+     {
+      "close": 567.67,
+      "date": "2026-10-28"
+     },
+     {
+      "close": 561.67,
+      "date": "2026-10-29"
+     },
+     {
+      "close": 522.49,
+      "date": "2026-10-30"
+     },
+     {
+      "close": 508.31,
+      "date": "2026-11-02"
+     },
+     {
+      "close": 518.52,
+      "date": "2026-11-03"
+     },
+     {
+      "close": 504.27,
+      "date": "2026-11-04"
+     },
+     {
+      "close": 447.73,
+      "date": "2026-11-05"
+     },
+     {
+      "close": 463.96,
+      "date": "2026-11-06"
+     },
+     {
+      "close": 487.41,
+      "date": "2026-11-09"
+     },
+     {
+      "close": 483.63,
+      "date": "2026-11-10"
+     },
+     {
+      "close": 506.96,
+      "date": "2026-11-11"
+     },
+     {
+      "close": 501.73,
+      "date": "2026-11-12"
+     },
+     {
+      "close": 486.75,
+      "date": "2026-11-13"
+     },
+     {
+      "close": 461.9,
+      "date": "2026-11-16"
+     },
+     {
+      "close": 460.1,
+      "date": "2026-11-17"
+     },
+     {
+      "close": 459.54,
+      "date": "2026-11-18"
+     },
+     {
+      "close": 447.48,
+      "date": "2026-11-19"
+     },
+     {
+      "close": 400.06,
+      "date": "2026-11-20"
+     },
+     {
+      "close": 460.18,
+      "date": "2026-11-23"
+     },
+     {
+      "close": 426.75,
+      "date": "2026-11-24"
+     },
+     {
+      "close": 422.46,
+      "date": "2026-11-25"
+     },
+     {
+      "close": 440.06,
+      "date": "2026-11-27"
+     },
+     {
+      "close": 449.22,
+      "date": "2026-11-30"
+     },
+     {
+      "close": 467.13,
+      "date": "2026-12-01"
+     },
+     {
+      "close": 455.42,
+      "date": "2026-12-02"
+     },
+     {
+      "close": 469.17,
+      "date": "2026-12-03"
+     },
+     {
+      "close": 440.79,
+      "date": "2026-12-04"
+     },
+     {
+      "close": 423.32,
+      "date": "2026-12-07"
+     },
+     {
+      "close": 422.91,
+      "date": "2026-12-08"
+     },
+     {
+      "close": 435.76,
+      "date": "2026-12-09"
+     },
+     {
+      "close": 413.49,
+      "date": "2026-12-10"
+     },
+     {
+      "close": 427.03,
+      "date": "2026-12-11"
+     },
+     {
+      "close": 414.88,
+      "date": "2026-12-14"
+     },
+     {
+      "close": 409.41,
+      "date": "2026-12-15"
+     }
+    ],
+    "holdCount": null,
+    "marketCap": null,
+    "netMarginPct": null,
+    "news": [],
+    "peFwd": null,
+    "peTtm": null,
+    "price": 409.41,
+    "ptConsensus": null,
+    "ptHigh": null,
+    "ptLow": null,
+    "return1m": -15.889060092449911,
+    "return1y": null,
+    "return3m": -24.956008505022353,
+    "return5d": -3.192168546499252,
+    "return6m": null,
+    "returnYtd": null,
+    "revenueGrowthPct": null,
+    "roleLabel": "Satellite holding",
+    "rsi": null,
+    "sellCount": null,
+    "senti": {
+     "covered": true,
+     "dimensions": [],
+     "insiderBuyDollars": null,
+     "insiderSellDollars": null,
+     "insiderTxCount": null,
+     "lastEpsSurprisePct": null,
+     "nextEarningsDate": null,
+     "nextEarningsTiming": null,
+     "nextEpsEstimate": null,
+     "optionsIvRank": 60,
+     "optionsMaxPain": 500,
+     "optionsPutCall": 1.93,
+     "optionsSentiment": -0.18,
+     "ratingAsOf": null,
+     "ratingLetter": null,
+     "ratingPercentile": null,
+     "ratingScore": null,
+     "scoreAvg30d": 0.8,
+     "scoreLabel": "Neutral",
+     "scoreLatest": 9.5,
+     "scoreTrend": "warming",
+     "sentimentAvg30d": 0.04,
+     "sentimentLabel": "neutral",
+     "sentimentLatest": 0.5,
+     "topSignal": "Inside SMH: NVDA (15.7% of the fund) drew a burst of analyst rating changes and reported a notable KPI change; SKHY (4.4%) reported a notable KPI change; INTC (3.1%) reported a notable KPI change."
+    },
+    "sma200": null,
+    "sma50": null,
+    "ticker": "SMH",
+    "totalAnalysts": null,
+    "unavailableNote": null
+   },
+   {
+    "buyCount": null,
+    "companyName": "Fidelity 500 Index Fund",
+    "consensus": null,
+    "dataAvailable": false,
+    "dayChangePct": null,
+    "dividendYieldPct": null,
+    "epsGrowthPct": null,
+    "grossMarginPct": null,
+    "history": [],
+    "holdCount": null,
+    "marketCap": null,
+    "netMarginPct": null,
+    "news": [],
+    "peFwd": null,
+    "peTtm": null,
+    "price": null,
+    "ptConsensus": null,
+    "ptHigh": null,
+    "ptLow": null,
+    "return1m": null,
+    "return1y": null,
+    "return3m": null,
+    "return5d": null,
+    "return6m": null,
+    "returnYtd": null,
+    "revenueGrowthPct": null,
+    "roleLabel": "401(k) holding \u00b7 Empower",
+    "rsi": null,
+    "sellCount": null,
+    "senti": {
+     "covered": false,
+     "dimensions": [],
+     "insiderBuyDollars": null,
+     "insiderSellDollars": null,
+     "insiderTxCount": null,
+     "lastEpsSurprisePct": null,
+     "nextEarningsDate": null,
+     "nextEarningsTiming": null,
+     "nextEpsEstimate": null,
+     "optionsIvRank": null,
+     "optionsMaxPain": null,
+     "optionsPutCall": null,
+     "optionsSentiment": null,
+     "ratingAsOf": null,
+     "ratingLetter": null,
+     "ratingPercentile": null,
+     "ratingScore": null,
+     "scoreAvg30d": null,
+     "scoreLabel": null,
+     "scoreLatest": null,
+     "scoreTrend": null,
+     "sentimentAvg30d": null,
+     "sentimentLabel": null,
+     "sentimentLatest": null,
+     "topSignal": null
+    },
+    "sma200": null,
+    "sma50": null,
+    "ticker": "FXAIX",
+    "totalAnalysts": null,
+    "unavailableNote": "Drillr does not carry this fund or ticker: no rows in company_snapshot or price_volume_history on this pull. It stays on the watchlist without figures rather than showing invented numbers."
+   },
+   {
+    "buyCount": null,
+    "companyName": "Vanguard S&P 500 ETF",
+    "consensus": null,
+    "dataAvailable": true,
+    "dayChangePct": -1.26049,
+    "dividendYieldPct": null,
+    "epsGrowthPct": null,
+    "grossMarginPct": null,
+    "history": [
+     {
+      "close": 679.31,
+      "date": "2026-07-27"
+     },
+     {
+      "close": 680.96,
+      "date": "2026-07-28"
+     },
+     {
+      "close": 670.63,
+      "date": "2026-07-29"
+     },
+     {
+      "close": 681.79,
+      "date": "2026-07-30"
+     },
+     {
+      "close": 686.65,
+      "date": "2026-07-31"
+     },
+     {
+      "close": 696.4,
+      "date": "2026-08-03"
+     },
+     {
+      "close": 708.98,
+      "date": "2026-08-04"
+     },
+     {
+      "close": 707.6,
+      "date": "2026-08-05"
+     },
+     {
+      "close": 706.4,
+      "date": "2026-08-06"
+     },
+     {
+      "close": 710.71,
+      "date": "2026-08-07"
+     },
+     {
+      "close": 710.65,
+      "date": "2026-08-10"
+     },
+     {
+      "close": 708.42,
+      "date": "2026-08-11"
+     },
+     {
+      "close": 710.17,
+      "date": "2026-08-12"
+     },
+     {
+      "close": 714.95,
+      "date": "2026-08-13"
+     },
+     {
+      "close": 713.61,
+      "date": "2026-08-14"
+     },
+     {
+      "close": 710.27,
+      "date": "2026-08-17"
+     },
+     {
+      "close": 705.4,
+      "date": "2026-08-18"
+     },
+     {
+      "close": 706.91,
+      "date": "2026-08-19"
+     },
+     {
+      "close": 701.01,
+      "date": "2026-08-20"
+     },
+     {
+      "close": 703.71,
+      "date": "2026-08-21"
+     },
+     {
+      "close": 701.83,
+      "date": "2026-08-24"
+     },
+     {
+      "close": 704.02,
+      "date": "2026-08-25"
+     },
+     {
+      "close": 704.2,
+      "date": "2026-08-26"
+     },
+     {
+      "close": 708.75,
+      "date": "2026-08-27"
+     },
+     {
+      "close": 707.24,
+      "date": "2026-08-28"
+     },
+     {
+      "close": 704.89,
+      "date": "2026-08-31"
+     },
+     {
+      "close": 700.28,
+      "date": "2026-09-01"
+     },
+     {
+      "close": 703.41,
+      "date": "2026-09-02"
+     },
+     {
+      "close": 710.72,
+      "date": "2026-09-03"
+     },
+     {
+      "close": 708.01,
+      "date": "2026-09-04"
+     },
+     {
+      "close": 704.07,
+      "date": "2026-09-08"
+     },
+     {
+      "close": 700.87,
+      "date": "2026-09-09"
+     },
+     {
+      "close": 696.65,
+      "date": "2026-09-10"
+     },
+     {
+      "close": 702.56,
+      "date": "2026-09-11"
+     },
+     {
+      "close": 699.3,
+      "date": "2026-09-14"
+     },
+     {
+      "close": 696.2,
+      "date": "2026-09-15"
+     },
+     {
+      "close": 693.24,
+      "date": "2026-09-16"
+     },
+     {
+      "close": 701.03,
+      "date": "2026-09-17"
+     },
+     {
+      "close": 701.78,
+      "date": "2026-09-18"
+     },
+     {
+      "close": 712.78,
+      "date": "2026-09-21"
+     },
+     {
+      "close": 712.78,
+      "date": "2026-09-22"
+     },
+     {
+      "close": 707.6,
+      "date": "2026-09-23"
+     },
+     {
+      "close": 706.99,
+      "date": "2026-09-24"
+     },
+     {
+      "close": 710.79,
+      "date": "2026-09-25"
+     },
+     {
+      "close": 703.61,
+      "date": "2026-09-28"
+     },
+     {
+      "close": 702.46,
+      "date": "2026-09-29"
+     },
+     {
+      "close": 700.86,
+      "date": "2026-09-30"
+     },
+     {
+      "close": 702.35,
+      "date": "2026-10-01"
+     },
+     {
+      "close": 707.54,
+      "date": "2026-10-02"
+     },
+     {
+      "close": 712.32,
+      "date": "2026-10-05"
+     },
+     {
+      "close": 716.2,
+      "date": "2026-10-06"
+     },
+     {
+      "close": 714.34,
+      "date": "2026-10-07"
+     },
+     {
+      "close": 711.28,
+      "date": "2026-10-08"
+     },
+     {
+      "close": 715.59,
+      "date": "2026-10-09"
+     },
+     {
+      "close": 715.13,
+      "date": "2026-10-12"
+     },
+     {
+      "close": 715.2,
+      "date": "2026-10-13"
+     },
+     {
+      "close": 707.43,
+      "date": "2026-10-14"
+     },
+     {
+      "close": 709.43,
+      "date": "2026-10-15"
+     },
+     {
+      "close": 701.61,
+      "date": "2026-10-16"
+     },
+     {
+      "close": 704.6,
+      "date": "2026-10-19"
+     },
+     {
+      "close": 706.8,
+      "date": "2026-10-20"
+     },
+     {
+      "close": 710.72,
+      "date": "2026-10-21"
+     },
+     {
+      "close": 702.3,
+      "date": "2026-10-22"
+     },
+     {
+      "close": 698.58,
+      "date": "2026-10-23"
+     },
+     {
+      "close": 703.41,
+      "date": "2026-10-26"
+     },
+     {
+      "close": 707.52,
+      "date": "2026-10-27"
+     },
+     {
+      "close": 709.9,
+      "date": "2026-10-28"
+     },
+     {
+      "close": 707.32,
+      "date": "2026-10-29"
+     },
+     {
+      "close": 694.81,
+      "date": "2026-10-30"
+     },
+     {
+      "close": 691.32,
+      "date": "2026-11-02"
+     },
+     {
+      "close": 693.54,
+      "date": "2026-11-03"
+     },
+     {
+      "close": 704.78,
+      "date": "2026-11-04"
+     },
+     {
+      "close": 673.97,
+      "date": "2026-11-05"
+     },
+     {
+      "close": 675.99,
+      "date": "2026-11-06"
+     },
+     {
+      "close": 691.87,
+      "date": "2026-11-09"
+     },
+     {
+      "close": 689.5,
+      "date": "2026-11-10"
+     },
+     {
+      "close": 698.35,
+      "date": "2026-11-11"
+     },
+     {
+      "close": 696,
+      "date": "2026-11-12"
+     },
+     {
+      "close": 693.38,
+      "date": "2026-11-13"
+     },
+     {
+      "close": 680.26,
+      "date": "2026-11-16"
+     },
+     {
+      "close": 673.19,
+      "date": "2026-11-17"
+     },
+     {
+      "close": 671.31,
+      "date": "2026-11-18"
+     },
+     {
+      "close": 658.01,
+      "date": "2026-11-19"
+     },
+     {
+      "close": 635.54,
+      "date": "2026-11-20"
+     },
+     {
+      "close": 663.91,
+      "date": "2026-11-23"
+     },
+     {
+      "close": 660.71,
+      "date": "2026-11-24"
+     },
+     {
+      "close": 658.87,
+      "date": "2026-11-25"
+     },
+     {
+      "close": 669.79,
+      "date": "2026-11-27"
+     },
+     {
+      "close": 672.84,
+      "date": "2026-11-30"
+     },
+     {
+      "close": 679.33,
+      "date": "2026-12-01"
+     },
+     {
+      "close": 679.17,
+      "date": "2026-12-02"
+     },
+     {
+      "close": 679.48,
+      "date": "2026-12-03"
+     },
+     {
+      "close": 669.37,
+      "date": "2026-12-04"
+     },
+     {
+      "close": 662.89,
+      "date": "2026-12-07"
+     },
+     {
+      "close": 665.88,
+      "date": "2026-12-08"
+     },
+     {
+      "close": 666.08,
+      "date": "2026-12-09"
+     },
+     {
+      "close": 646.73,
+      "date": "2026-12-10"
+     },
+     {
+      "close": 648.43,
+      "date": "2026-12-11"
+     },
+     {
+      "close": 641.02,
+      "date": "2026-12-14"
+     },
+     {
+      "close": 632.94,
+      "date": "2026-12-15"
+     }
+    ],
+    "holdCount": null,
+    "marketCap": null,
+    "netMarginPct": null,
+    "news": [],
+    "peFwd": null,
+    "peTtm": null,
+    "price": 632.94,
+    "ptConsensus": null,
+    "ptHigh": null,
+    "ptLow": null,
+    "return1m": -8.716720989933357,
+    "return1y": null,
+    "return3m": -8.698286307772197,
+    "return5d": -4.946837267976201,
+    "return6m": null,
+    "returnYtd": null,
+    "revenueGrowthPct": null,
+    "roleLabel": "Core candidate",
+    "rsi": null,
+    "sellCount": null,
+    "senti": {
+     "covered": true,
+     "dimensions": [],
+     "insiderBuyDollars": null,
+     "insiderSellDollars": null,
+     "insiderTxCount": null,
+     "lastEpsSurprisePct": null,
+     "nextEarningsDate": null,
+     "nextEarningsTiming": null,
+     "nextEpsEstimate": null,
+     "optionsIvRank": 57,
+     "optionsMaxPain": 590,
+     "optionsPutCall": 0.62,
+     "optionsSentiment": -0.37,
+     "ratingAsOf": null,
+     "ratingLetter": null,
+     "ratingPercentile": null,
+     "ratingScore": null,
+     "scoreAvg30d": -0.5,
+     "scoreLabel": "Neutral",
+     "scoreLatest": -29.3,
+     "scoreTrend": "cooling",
+     "sentimentAvg30d": 0.03,
+     "sentimentLabel": "neutral",
+     "sentimentLatest": -0.04,
+     "topSignal": "Inside VOO: NVDA (7.6% of the fund) drew a burst of analyst rating changes and reported a notable KPI change; MSFT (5.9%) reported a notable KPI change; AMZN (3.6%) drew a burst of analyst rating changes and reported a notable KPI change. 1 more large holding also has new insights."
+    },
+    "sma200": null,
+    "sma50": null,
+    "ticker": "VOO",
+    "totalAnalysts": null,
+    "unavailableNote": null
+   },
+   {
+    "buyCount": null,
+    "companyName": "Vanguard Total Stock Market ETF",
+    "consensus": null,
+    "dataAvailable": true,
+    "dayChangePct": -1.2451,
+    "dividendYieldPct": null,
+    "epsGrowthPct": null,
+    "grossMarginPct": null,
+    "history": [
+     {
+      "close": 365.18,
+      "date": "2026-07-27"
+     },
+     {
+      "close": 365.99,
+      "date": "2026-07-28"
+     },
+     {
+      "close": 360.42,
+      "date": "2026-07-29"
+     },
+     {
+      "close": 366.27,
+      "date": "2026-07-30"
+     },
+     {
+      "close": 368.21,
+      "date": "2026-07-31"
+     },
+     {
+      "close": 373.84,
+      "date": "2026-08-03"
+     },
+     {
+      "close": 380.82,
+      "date": "2026-08-04"
+     },
+     {
+      "close": 379.65,
+      "date": "2026-08-05"
+     },
+     {
+      "close": 379.07,
+      "date": "2026-08-06"
+     },
+     {
+      "close": 381.78,
+      "date": "2026-08-07"
+     },
+     {
+      "close": 381.63,
+      "date": "2026-08-10"
+     },
+     {
+      "close": 380.65,
+      "date": "2026-08-11"
+     },
+     {
+      "close": 381.83,
+      "date": "2026-08-12"
+     },
+     {
+      "close": 384.3,
+      "date": "2026-08-13"
+     },
+     {
+      "close": 383.85,
+      "date": "2026-08-14"
+     },
+     {
+      "close": 382.13,
+      "date": "2026-08-17"
+     },
+     {
+      "close": 379.04,
+      "date": "2026-08-18"
+     },
+     {
+      "close": 379.99,
+      "date": "2026-08-19"
+     },
+     {
+      "close": 376.58,
+      "date": "2026-08-20"
+     },
+     {
+      "close": 378.24,
+      "date": "2026-08-21"
+     },
+     {
+      "close": 377.07,
+      "date": "2026-08-24"
+     },
+     {
+      "close": 378.15,
+      "date": "2026-08-25"
+     },
+     {
+      "close": 378.23,
+      "date": "2026-08-26"
+     },
+     {
+      "close": 380.63,
+      "date": "2026-08-27"
+     },
+     {
+      "close": 379.36,
+      "date": "2026-08-28"
+     },
+     {
+      "close": 378.15,
+      "date": "2026-08-31"
+     },
+     {
+      "close": 375.17,
+      "date": "2026-09-01"
+     },
+     {
+      "close": 376.88,
+      "date": "2026-09-02"
+     },
+     {
+      "close": 380.93,
+      "date": "2026-09-03"
+     },
+     {
+      "close": 379.73,
+      "date": "2026-09-04"
+     },
+     {
+      "close": 377.6,
+      "date": "2026-09-08"
+     },
+     {
+      "close": 375.56,
+      "date": "2026-09-09"
+     },
+     {
+      "close": 373.24,
+      "date": "2026-09-10"
+     },
+     {
+      "close": 376.31,
+      "date": "2026-09-11"
+     },
+     {
+      "close": 374.68,
+      "date": "2026-09-14"
+     },
+     {
+      "close": 372.84,
+      "date": "2026-09-15"
+     },
+     {
+      "close": 371.26,
+      "date": "2026-09-16"
+     },
+     {
+      "close": 375.34,
+      "date": "2026-09-17"
+     },
+     {
+      "close": 375.43,
+      "date": "2026-09-18"
+     },
+     {
+      "close": 381.1,
+      "date": "2026-09-21"
+     },
+     {
+      "close": 381.27,
+      "date": "2026-09-22"
+     },
+     {
+      "close": 378.23,
+      "date": "2026-09-23"
+     },
+     {
+      "close": 378.08,
+      "date": "2026-09-24"
+     },
+     {
+      "close": 379.77,
+      "date": "2026-09-25"
+     },
+     {
+      "close": 375.84,
+      "date": "2026-09-28"
+     },
+     {
+      "close": 375.26,
+      "date": "2026-09-29"
+     },
+     {
+      "close": 374.24,
+      "date": "2026-09-30"
+     },
+     {
+      "close": 375.18,
+      "date": "2026-10-01"
+     },
+     {
+      "close": 377.99,
+      "date": "2026-10-02"
+     },
+     {
+      "close": 380.6,
+      "date": "2026-10-05"
+     },
+     {
+      "close": 382.54,
+      "date": "2026-10-06"
+     },
+     {
+      "close": 381.03,
+      "date": "2026-10-07"
+     },
+     {
+      "close": 379.56,
+      "date": "2026-10-08"
+     },
+     {
+      "close": 381.94,
+      "date": "2026-10-09"
+     },
+     {
+      "close": 381.57,
+      "date": "2026-10-12"
+     },
+     {
+      "close": 381.32,
+      "date": "2026-10-13"
+     },
+     {
+      "close": 376.88,
+      "date": "2026-10-14"
+     },
+     {
+      "close": 378.42,
+      "date": "2026-10-15"
+     },
+     {
+      "close": 374.07,
+      "date": "2026-10-16"
+     },
+     {
+      "close": 375.54,
+      "date": "2026-10-19"
+     },
+     {
+      "close": 377.09,
+      "date": "2026-10-20"
+     },
+     {
+      "close": 379.15,
+      "date": "2026-10-21"
+     },
+     {
+      "close": 374.9,
+      "date": "2026-10-22"
+     },
+     {
+      "close": 373.01,
+      "date": "2026-10-23"
+     },
+     {
+      "close": 375.59,
+      "date": "2026-10-26"
+     },
+     {
+      "close": 377.92,
+      "date": "2026-10-27"
+     },
+     {
+      "close": 379.17,
+      "date": "2026-10-28"
+     },
+     {
+      "close": 378.24,
+      "date": "2026-10-29"
+     },
+     {
+      "close": 371.57,
+      "date": "2026-10-30"
+     },
+     {
+      "close": 370,
+      "date": "2026-11-02"
+     },
+     {
+      "close": 371.21,
+      "date": "2026-11-03"
+     },
+     {
+      "close": 376.92,
+      "date": "2026-11-04"
+     },
+     {
+      "close": 360.52,
+      "date": "2026-11-05"
+     },
+     {
+      "close": 361.93,
+      "date": "2026-11-06"
+     },
+     {
+      "close": 370.9,
+      "date": "2026-11-09"
+     },
+     {
+      "close": 369.55,
+      "date": "2026-11-10"
+     },
+     {
+      "close": 374.25,
+      "date": "2026-11-11"
+     },
+     {
+      "close": 372.62,
+      "date": "2026-11-12"
+     },
+     {
+      "close": 371.11,
+      "date": "2026-11-13"
+     },
+     {
+      "close": 364.3,
+      "date": "2026-11-16"
+     },
+     {
+      "close": 360.19,
+      "date": "2026-11-17"
+     },
+     {
+      "close": 359.48,
+      "date": "2026-11-18"
+     },
+     {
+      "close": 352.41,
+      "date": "2026-11-19"
+     },
+     {
+      "close": 340.02,
+      "date": "2026-11-20"
+     },
+     {
+      "close": 355.27,
+      "date": "2026-11-23"
+     },
+     {
+      "close": 353.84,
+      "date": "2026-11-24"
+     },
+     {
+      "close": 353.2,
+      "date": "2026-11-25"
+     },
+     {
+      "close": 359.4,
+      "date": "2026-11-27"
+     },
+     {
+      "close": 361.08,
+      "date": "2026-11-30"
+     },
+     {
+      "close": 364.42,
+      "date": "2026-12-01"
+     },
+     {
+      "close": 364.51,
+      "date": "2026-12-02"
+     },
+     {
+      "close": 364.87,
+      "date": "2026-12-03"
+     },
+     {
+      "close": 359.9,
+      "date": "2026-12-04"
+     },
+     {
+      "close": 356.1,
+      "date": "2026-12-07"
+     },
+     {
+      "close": 357.76,
+      "date": "2026-12-08"
+     },
+     {
+      "close": 357.97,
+      "date": "2026-12-09"
+     },
+     {
+      "close": 347.49,
+      "date": "2026-12-10"
+     },
+     {
+      "close": 348.38,
+      "date": "2026-12-11"
+     },
+     {
+      "close": 344.55,
+      "date": "2026-12-14"
+     },
+     {
+      "close": 340.26,
+      "date": "2026-12-15"
+     }
+    ],
+    "holdCount": null,
+    "marketCap": null,
+    "netMarginPct": null,
+    "news": [],
+    "peFwd": null,
+    "peTtm": null,
+    "price": 340.26,
+    "ptConsensus": null,
+    "ptHigh": null,
+    "ptLow": null,
+    "return1m": -8.312899140416597,
+    "return1y": null,
+    "return3m": -8.349943435867047,
+    "return5d": -4.891547406082286,
+    "return6m": null,
+    "returnYtd": null,
+    "revenueGrowthPct": null,
+    "roleLabel": "Core candidate",
+    "rsi": null,
+    "sellCount": null,
+    "senti": {
+     "covered": true,
+     "dimensions": [],
+     "insiderBuyDollars": null,
+     "insiderSellDollars": null,
+     "insiderTxCount": null,
+     "lastEpsSurprisePct": null,
+     "nextEarningsDate": null,
+     "nextEarningsTiming": null,
+     "nextEpsEstimate": null,
+     "optionsIvRank": 52,
+     "optionsMaxPain": 330,
+     "optionsPutCall": 0.39,
+     "optionsSentiment": -0.09,
+     "ratingAsOf": null,
+     "ratingLetter": null,
+     "ratingPercentile": null,
+     "ratingScore": null,
+     "scoreAvg30d": 14.4,
+     "scoreLabel": "Bullish",
+     "scoreLatest": 11.6,
+     "scoreTrend": "cooling",
+     "sentimentAvg30d": 0.29,
+     "sentimentLabel": "positive",
+     "sentimentLatest": 0.5,
+     "topSignal": "Inside VTI: NVDA (6.4% of the fund) drew a burst of analyst rating changes and reported a notable KPI change; MSFT (5.3%) reported a notable KPI change; AMZN (3.2%) drew a burst of analyst rating changes and reported a notable KPI change. 1 more large holding also has new insights."
+    },
+    "sma200": null,
+    "sma50": null,
+    "ticker": "VTI",
+    "totalAnalysts": null,
+    "unavailableNote": null
+   },
+   {
+    "buyCount": null,
+    "companyName": "Schwab US Dividend Equity ETF",
+    "consensus": null,
+    "dataAvailable": true,
+    "dayChangePct": -1.75138,
+    "dividendYieldPct": null,
+    "epsGrowthPct": null,
+    "grossMarginPct": null,
+    "history": [
+     {
+      "close": 33.43,
+      "date": "2026-07-27"
+     },
+     {
+      "close": 33.89,
+      "date": "2026-07-28"
+     },
+     {
+      "close": 33.83,
+      "date": "2026-07-29"
+     },
+     {
+      "close": 33.41,
+      "date": "2026-07-30"
+     },
+     {
+      "close": 33.47,
+      "date": "2026-07-31"
+     },
+     {
+      "close": 33.56,
+      "date": "2026-08-03"
+     },
+     {
+      "close": 33.85,
+      "date": "2026-08-04"
+     },
+     {
+      "close": 33.64,
+      "date": "2026-08-05"
+     },
+     {
+      "close": 33.7,
+      "date": "2026-08-06"
+     },
+     {
+      "close": 33.9,
+      "date": "2026-08-07"
+     },
+     {
+      "close": 34.19,
+      "date": "2026-08-10"
+     },
+     {
+      "close": 34.27,
+      "date": "2026-08-11"
+     },
+     {
+      "close": 34.26,
+      "date": "2026-08-12"
+     },
+     {
+      "close": 34.43,
+      "date": "2026-08-13"
+     },
+     {
+      "close": 34.52,
+      "date": "2026-08-14"
+     },
+     {
+      "close": 34.29,
+      "date": "2026-08-17"
+     },
+     {
+      "close": 34.51,
+      "date": "2026-08-18"
+     },
+     {
+      "close": 35.09,
+      "date": "2026-08-19"
+     },
+     {
+      "close": 34.83,
+      "date": "2026-08-20"
+     },
+     {
+      "close": 35.11,
+      "date": "2026-08-21"
+     },
+     {
+      "close": 35.21,
+      "date": "2026-08-24"
+     },
+     {
+      "close": 35.11,
+      "date": "2026-08-25"
+     },
+     {
+      "close": 35.05,
+      "date": "2026-08-26"
+     },
+     {
+      "close": 34.83,
+      "date": "2026-08-27"
+     },
+     {
+      "close": 34.9,
+      "date": "2026-08-28"
+     },
+     {
+      "close": 34.89,
+      "date": "2026-08-31"
+     },
+     {
+      "close": 34.81,
+      "date": "2026-09-01"
+     },
+     {
+      "close": 35.01,
+      "date": "2026-09-02"
+     },
+     {
+      "close": 35.08,
+      "date": "2026-09-03"
+     },
+     {
+      "close": 34.8,
+      "date": "2026-09-04"
+     },
+     {
+      "close": 34.41,
+      "date": "2026-09-08"
+     },
+     {
+      "close": 34.09,
+      "date": "2026-09-09"
+     },
+     {
+      "close": 33.99,
+      "date": "2026-09-10"
+     },
+     {
+      "close": 34.12,
+      "date": "2026-09-11"
+     },
+     {
+      "close": 34.34,
+      "date": "2026-09-14"
+     },
+     {
+      "close": 34.33,
+      "date": "2026-09-15"
+     },
+     {
+      "close": 33.84,
+      "date": "2026-09-16"
+     },
+     {
+      "close": 33.89,
+      "date": "2026-09-17"
+     },
+     {
+      "close": 33.68,
+      "date": "2026-09-18"
+     },
+     {
+      "close": 33.72,
+      "date": "2026-09-21"
+     },
+     {
+      "close": 33.74,
+      "date": "2026-09-22"
+     },
+     {
+      "close": 33.28,
+      "date": "2026-09-23"
+     },
+     {
+      "close": 33.1,
+      "date": "2026-09-24"
+     },
+     {
+      "close": 33.21,
+      "date": "2026-09-25"
+     },
+     {
+      "close": 33.01,
+      "date": "2026-09-28"
+     },
+     {
+      "close": 32.85,
+      "date": "2026-09-29"
+     },
+     {
+      "close": 32.53,
+      "date": "2026-09-30"
+     },
+     {
+      "close": 32.66,
+      "date": "2026-10-01"
+     },
+     {
+      "close": 32.72,
+      "date": "2026-10-02"
+     },
+     {
+      "close": 32.72,
+      "date": "2026-10-05"
+     },
+     {
+      "close": 32.85,
+      "date": "2026-10-06"
+     },
+     {
+      "close": 32.65,
+      "date": "2026-10-07"
+     },
+     {
+      "close": 33.15,
+      "date": "2026-10-08"
+     },
+     {
+      "close": 33.04,
+      "date": "2026-10-09"
+     },
+     {
+      "close": 33.26,
+      "date": "2026-10-12"
+     },
+     {
+      "close": 33.37,
+      "date": "2026-10-13"
+     },
+     {
+      "close": 33.71,
+      "date": "2026-10-14"
+     },
+     {
+      "close": 34.1,
+      "date": "2026-10-15"
+     },
+     {
+      "close": 34.35,
+      "date": "2026-10-16"
+     },
+     {
+      "close": 34.24,
+      "date": "2026-10-19"
+     },
+     {
+      "close": 34.69,
+      "date": "2026-10-20"
+     },
+     {
+      "close": 34.66,
+      "date": "2026-10-21"
+     },
+     {
+      "close": 35.4,
+      "date": "2026-10-22"
+     },
+     {
+      "close": 35.27,
+      "date": "2026-10-23"
+     },
+     {
+      "close": 35.3,
+      "date": "2026-10-26"
+     },
+     {
+      "close": 35.12,
+      "date": "2026-10-27"
+     },
+     {
+      "close": 35.09,
+      "date": "2026-10-28"
+     },
+     {
+      "close": 35.61,
+      "date": "2026-10-29"
+     },
+     {
+      "close": 35.78,
+      "date": "2026-10-30"
+     },
+     {
+      "close": 35.9,
+      "date": "2026-11-02"
+     },
+     {
+      "close": 35.55,
+      "date": "2026-11-03"
+     },
+     {
+      "close": 36.21,
+      "date": "2026-11-04"
+     },
+     {
+      "close": 35.42,
+      "date": "2026-11-05"
+     },
+     {
+      "close": 35.17,
+      "date": "2026-11-06"
+     },
+     {
+      "close": 35.65,
+      "date": "2026-11-09"
+     },
+     {
+      "close": 35.83,
+      "date": "2026-11-10"
+     },
+     {
+      "close": 36.02,
+      "date": "2026-11-11"
+     },
+     {
+      "close": 35.93,
+      "date": "2026-11-12"
+     },
+     {
+      "close": 36.12,
+      "date": "2026-11-13"
+     },
+     {
+      "close": 35.86,
+      "date": "2026-11-16"
+     },
+     {
+      "close": 35.31,
+      "date": "2026-11-17"
+     },
+     {
+      "close": 34.7,
+      "date": "2026-11-18"
+     },
+     {
+      "close": 34.2,
+      "date": "2026-11-19"
+     },
+     {
+      "close": 33.94,
+      "date": "2026-11-20"
+     },
+     {
+      "close": 34.39,
+      "date": "2026-11-23"
+     },
+     {
+      "close": 34.89,
+      "date": "2026-11-24"
+     },
+     {
+      "close": 35.29,
+      "date": "2026-11-25"
+     },
+     {
+      "close": 35.67,
+      "date": "2026-11-27"
+     },
+     {
+      "close": 35.44,
+      "date": "2026-11-30"
+     },
+     {
+      "close": 35.33,
+      "date": "2026-12-01"
+     },
+     {
+      "close": 35.6,
+      "date": "2026-12-02"
+     },
+     {
+      "close": 35.59,
+      "date": "2026-12-03"
+     },
+     {
+      "close": 35.71,
+      "date": "2026-12-04"
+     },
+     {
+      "close": 35.47,
+      "date": "2026-12-07"
+     },
+     {
+      "close": 35.57,
+      "date": "2026-12-08"
+     },
+     {
+      "close": 35.18,
+      "date": "2026-12-09"
+     },
+     {
+      "close": 34.35,
+      "date": "2026-12-10"
+     },
+     {
+      "close": 34.02,
+      "date": "2026-12-11"
+     },
+     {
+      "close": 33.63,
+      "date": "2026-12-14"
+     },
+     {
+      "close": 33.0361,
+      "date": "2026-12-15"
+     }
+    ],
+    "holdCount": null,
+    "marketCap": null,
+    "netMarginPct": null,
+    "news": [],
+    "peFwd": null,
+    "peTtm": null,
+    "price": 33.0361,
+    "ptConsensus": null,
+    "ptHigh": null,
+    "ptLow": null,
+    "return1m": -8.537929125138433,
+    "return1y": null,
+    "return3m": -2.375591016548484,
+    "return5d": -7.123699746977796,
+    "return6m": null,
+    "returnYtd": null,
+    "revenueGrowthPct": null,
+    "roleLabel": null,
+    "rsi": null,
+    "sellCount": null,
+    "senti": null,
+    "sma200": null,
+    "sma50": null,
+    "ticker": "SCHD",
+    "totalAnalysts": null,
+    "unavailableNote": null
+   }
+  ]
+ },
+ "watchlist": [
+  {
+   "companyName": "Applied Materials, Inc.",
+   "id": 1,
+   "roleLabel": "Satellite holding \u00b7 Fidelity brokerage",
+   "sortOrder": 0,
+   "ticker": "AMAT"
+  },
+  {
+   "companyName": "Fidelity 500 Index Fund",
+   "id": 3,
+   "roleLabel": "401(k) holding \u00b7 Empower",
+   "sortOrder": 2,
+   "ticker": "FXAIX"
+  },
+  {
+   "companyName": "Vanguard S&P 500 ETF",
+   "id": 4,
+   "roleLabel": "Core candidate",
+   "sortOrder": 3,
+   "ticker": "VOO"
+  },
+  {
+   "companyName": "Vanguard Total Stock Market ETF",
+   "id": 5,
+   "roleLabel": "Core candidate",
+   "sortOrder": 4,
+   "ticker": "VTI"
+  },
+  {
+   "companyName": "Schwab US Dividend Equity ETF",
+   "id": 6,
+   "roleLabel": null,
+   "sortOrder": 5,
+   "ticker": "SCHD"
+  },
+  {
+   "companyName": "Vanguard Total International Stock ETF",
+   "id": 7,
+   "roleLabel": null,
+   "sortOrder": 6,
+   "ticker": "VXUS"
+  }
+ ]
+}
