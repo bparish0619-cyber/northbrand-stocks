@@ -1,0 +1,38 @@
+{
+ "asOf": "2026-12-16",
+ "sourceNote": "Readings checked Dec 16, 2026. Yields and the policy rate: FRED via Drillr. CAPE: Robert Shiller's dataset. Buffett Indicator: Federal Reserve Z.1 and BEA via FRED, as compiled by buffettindicator.io and thetrading.tools.",
+ "signals": [
+  {
+   "label": "10-year Treasury yield",
+   "value": "4.86%",
+   "asOf": "Dec 14, 2026",
+   "status": "Elevated",
+   "tone": "watch",
+   "note": "Spiked to 5.01% in mid-September, the kind of spike the classic signal watches for. It was 4.25% in March. A fast-rising 10-year raises the bar every stock has to clear."
+  },
+  {
+   "label": "Interest rates",
+   "value": "4.14% and rising",
+   "asOf": "Dec 14, 2026",
+   "status": "Rising",
+   "tone": "watch",
+   "note": "The Fed's effective rate stepped up twice this fall, 3.63% to 3.88% in September, then to 4.14% after the Dec 9 hike put the target range at 4.00 to 4.25%. More rises are signaled for 2027."
+  },
+  {
+   "label": "Valuations (Shiller CAPE)",
+   "value": "38.3",
+   "asOf": "Dec 2026",
+   "status": "Stretched",
+   "tone": "high",
+   "note": "The CAPE ratio sits at the 97th percentile of every month since 1881, against a long-run average of 17.8. One softer read: the forward P/E, about 17.5, is below its 10-year average of 19.1."
+  },
+  {
+   "label": "Buffett Indicator",
+   "value": "About 215% of GDP",
+   "asOf": "Dec 15, 2026",
+   "status": "Record zone",
+   "tone": "high",
+   "note": "Total US stock market value against GDP. The last full quarter, Q3 2026, closed at 236.8%, just under the Q2 record of 238.6%, against a long-run average near 134%. Buffett called readings near 200% playing with fire."
+  }
+ ]
+}
