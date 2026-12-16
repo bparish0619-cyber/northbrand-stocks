@@ -237,7 +237,7 @@ CSS = """
   .market-strip { display: flex; gap: 26px; flex-wrap: wrap; }
   .market-strip .cell span { display: block; color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
   .market-strip .cell b { font-size: 19px; font-variant-numeric: tabular-nums; }
-  .market-strip .cell .chg { font-size: 13.5px; margin-left: 6px; }
+  .market-strip .cell .chg { display: inline-block; font-size: 13.5px; margin-left: 6px; vertical-align: baseline; }
   .minispark { height: 36px; margin-top: 10px; }
   .ddline { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
   .alarm-threshold { margin: 8px 0 0; font-size: 13.5px; color: var(--gold-bright); }
