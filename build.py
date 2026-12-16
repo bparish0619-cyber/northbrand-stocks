@@ -45,9 +45,15 @@ OUT_FILE = os.path.join(HERE, "index.html")
 
 # CHANGE-ME: fund expense ratios, checked Dec 16, 2026 against issuer
 # fee compilations (VXUS was cut to 0.05% in late 2026; older sources
-# still show 0.07%). Stocks (AMAT) have no expense ratio.
+# still show 0.07%; SMH 0.35% per VanEck's Nov 30, 2026 fact sheet).
 EXPENSE_RATIOS = {"FXAIX": "0.015%", "VOO": "0.03%", "VTI": "0.03%",
-                  "VXUS": "0.05%", "SCHD": "0.06%"}
+                  "VXUS": "0.05%", "SCHD": "0.06%", "SMH": "0.35%"}
+
+# Snapshot date, set in main(). Weekly history rows carry the Sunday
+# period_end of their week, so the current week's row is dated in the
+# future midweek; shown_date clamps any label to the snapshot date so
+# the page never prints a close dated after today.
+AS_OF_DATE = None
 
 
 # ---------- formatting helpers ----------
@@ -97,6 +103,13 @@ def pretty_date(iso):
 def short_date(iso):
     y, m, d = (int(x) for x in iso.split("-"))
     return date(y, m, d).strftime("%b %-d")
+
+
+def shown_date(iso):
+    """ISO date safe to print: never later than the snapshot date."""
+    if AS_OF_DATE and iso > AS_OF_DATE:
+        return AS_OF_DATE
+    return iso
 
 
 def fact(label, value):
@@ -419,8 +432,8 @@ def compare_panel(history_1y, watch):
         return ""
     svg = line_svg(series, height=190, css_class="compare-svg")
     first_rows = next(iter(history_1y.values()))
-    note = (f'Weekly closes, {short_date(first_rows[0]["date"])}, {first_rows[0]["date"][:4]} to '
-            f'{short_date(first_rows[-1]["date"])}, {first_rows[-1]["date"][:4]}. Each line starts '
+    note = (f'Weekly closes, {short_date(shown_date(first_rows[0]["date"]))}, {shown_date(first_rows[0]["date"])[:4]} to '
+            f'{short_date(shown_date(first_rows[-1]["date"]))}, {shown_date(first_rows[-1]["date"])[:4]}. Each line starts '
             f'at 100, so the shapes compare; the levels are not prices.')
     return (f'<h2 class="section" id="year">The past year, compared</h2>'
             f'<section class="panel">{svg}<div class="legend">{legend}</div>'
@@ -437,12 +450,12 @@ def year_panel(ticker, series):
     change = (closes[-1] / closes[0] - 1) * 100
     hi_i = closes.index(max(closes))
     lo_i = closes.index(min(closes))
-    note = (f'{len(series)} weekly closes: {short_date(series[0]["date"])}, {series[0]["date"][:4]} '
-            f'{money(closes[0])} to {short_date(series[-1]["date"])}, {series[-1]["date"][:4]} '
+    note = (f'{len(series)} weekly closes: {short_date(shown_date(series[0]["date"]))}, {shown_date(series[0]["date"])[:4]} '
+            f'{money(closes[0])} to {short_date(shown_date(series[-1]["date"]))}, {shown_date(series[-1]["date"])[:4]} '
             f'{money(closes[-1])} · '
             f'Year <span class="{cls_for(change)}">{pct(change, 1)}</span> · '
-            f'High {money(max(closes))} on {short_date(series[hi_i]["date"])} · '
-            f'Low {money(min(closes))} on {short_date(series[lo_i]["date"])}')
+            f'High {money(max(closes))} on {short_date(shown_date(series[hi_i]["date"]))}, {shown_date(series[hi_i]["date"])[:4]} · '
+            f'Low {money(min(closes))} on {short_date(shown_date(series[lo_i]["date"]))}, {shown_date(series[lo_i]["date"])[:4]}')
     return (f'<div class="panel"><h4>Past year</h4>{svg}'
             f'<p class="spark-note">{note}</p></div>')
 
@@ -791,8 +804,10 @@ def detail_section(w, t, history_1y=None):
 
 
 def main():
+    global AS_OF_DATE
     data = json.load(open(DATA_FILE))
     snap = data["snapshot"]
+    AS_OF_DATE = snap.get("asOfDate")
     watch = sorted(data["watchlist"], key=lambda w: w["ticker"])
     by_ticker = {t["ticker"]: t for t in snap["tickers"]}
 
