@@ -612,15 +612,33 @@ def overview_card(w, t, history_1y=None):
         day = pct(t.get("dayChangePct"))
         value = (f'<p class="price">{money(t.get("price"))}</p>'
                  f'<p class="daychg {cls_for(t.get("dayChangePct"))}">{day} today</p>')
+        series = (history_1y or {}).get(ticker) or []
+        # Returns strip. The board leaves some of these empty (its daily
+        # window cannot always span a year), so fall back to the row's
+        # own daily history for 1 mo / 3 mo, and to the weekly year
+        # series for 1 yr, the same source the year panels use, so the
+        # card and the detail below never disagree.
+        hist = t.get("history") or []
+
+        def ret(key, sessions=None):
+            v = t.get(key)
+            if v is None and sessions and len(hist) > sessions:
+                v = (hist[-1]["close"] / hist[-1 - sessions]["close"] - 1) * 100
+            return v
+
+        r1y = t.get("return1y")
+        if len(series) >= 2:
+            r1y = (series[-1]["close"] / series[0]["close"] - 1) * 100
         cells = ""
-        for label, key in (("1 mo", "return1m"), ("3 mo", "return3m"), ("1 yr", "return1y")):
-            v = pct(t.get(key), 1)
-            if v:
-                cells += f'<div class="cell"><span>{label}</span><b class="{cls_for(t.get(key))}">{v}</b></div>'
+        for label, v in (("1 mo", ret("return1m", 21)),
+                         ("3 mo", ret("return3m", 63)),
+                         ("1 yr", r1y)):
+            shown = pct(v, 1)
+            if shown:
+                cells += f'<div class="cell"><span>{label}</span><b class="{cls_for(v)}">{shown}</b></div>'
         strip = f'<div class="strip">{cells}</div>' if cells else ""
         # Card extras: year sparkline, distance from the year high, the
         # NAV date for merged rows (FXAIX), and the fund's expense ratio.
-        series = (history_1y or {}).get(ticker) or []
         if len(series) >= 2:
             mini, _ = sparkline(series, "spark minispark")
             extras += mini
@@ -672,14 +690,23 @@ def detail_section(w, t, history_1y=None):
     if year:
         panels.append(year)
 
-    # Returns and trend
+    # Returns and trend. The 1-year figure comes from the weekly year
+    # series when it exists (same rule as the overview card), so this
+    # panel and the Past year panel above it never disagree.
+    series = (history_1y or {}).get(ticker) or []
+    r1y = t.get("return1y")
+    if len(series) >= 2:
+        r1y = (series[-1]["close"] / series[0]["close"] - 1) * 100
     rows = ""
     for label, key in (("Today", "dayChangePct"), ("5 days", "return5d"), ("1 month", "return1m"),
                        ("3 months", "return3m"), ("6 months", "return6m"),
-                       ("Year to date", "returnYtd"), ("1 year", "return1y")):
+                       ("Year to date", "returnYtd")):
         v = pct(t.get(key))
         if v:
             rows += fact(label, f'<span class="{cls_for(t.get(key))}">{v}</span>')
+    v = pct(r1y)
+    if v:
+        rows += fact("1 year", f'<span class="{cls_for(r1y)}">{v}</span>')
     rows += fact("RSI (14)", num(t.get("rsi"), 1))
     rows += fact("50-day average", money(t.get("sma50")))
     rows += fact("200-day average", money(t.get("sma200")))
