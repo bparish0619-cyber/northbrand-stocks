@@ -39,7 +39,15 @@ DATA_FILE = os.path.join(HERE, "data", "snapshot-2026-12-16.json")
 HISTORY_1Y_FILE = os.path.join(HERE, "data", "history-1y.json")
 MOOD_HISTORY_FILE = os.path.join(HERE, "data", "mood-history.json")
 ALARM_FILE = os.path.join(HERE, "data", "alarm-signals.json")
+MARKET_STRIP_FILE = os.path.join(HERE, "data", "market-strip.json")
+RATES_HISTORY_FILE = os.path.join(HERE, "data", "rates-history.json")
 OUT_FILE = os.path.join(HERE, "index.html")
+
+# CHANGE-ME: fund expense ratios, checked Dec 16, 2026 against issuer
+# fee compilations (VXUS was cut to 0.05% in late 2026; older sources
+# still show 0.07%). Stocks (AMAT) have no expense ratio.
+EXPENSE_RATIOS = {"FXAIX": "0.015%", "VOO": "0.03%", "VTI": "0.03%",
+                  "VXUS": "0.05%", "SCHD": "0.06%"}
 
 
 # ---------- formatting helpers ----------
@@ -222,6 +230,20 @@ CSS = """
     .tk-dup { display: none; }
   }
 
+  /* Sticky jump nav, market strip, card extras, alarm thresholds */
+  .jumpnav { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; flex-wrap: wrap; background: rgba(11, 14, 19, 0.94); padding: 10px 0; border-bottom: 1px solid var(--line); margin-top: 14px; }
+  .jumpnav a { color: var(--muted); text-decoration: none; font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+  .jumpnav a:hover, .jumpnav a:focus { color: var(--gold-bright); background: var(--panel-2); }
+  .market-strip { display: flex; gap: 26px; flex-wrap: wrap; }
+  .market-strip .cell span { display: block; color: var(--muted); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+  .market-strip .cell b { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .market-strip .cell .chg { font-size: 13.5px; margin-left: 6px; }
+  .minispark { height: 36px; margin-top: 10px; }
+  .ddline { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+  .alarm-threshold { margin: 8px 0 0; font-size: 13.5px; color: var(--gold-bright); }
+  .mood-svg text { fill: var(--muted); font-size: 12px; }
+  h2.section, section.detail { scroll-margin-top: 96px; }
+
   /* Collapsible detail: header and price stay visible; the panel grid
      sits inside a native details element, closed on first open. */
   .dd { margin-top: 14px; }
@@ -262,7 +284,7 @@ CSS = """
 
 # ---------- section builders ----------
 
-def sparkline(history):
+def sparkline(history, css_class="spark"):
     """Inline SVG line of closing prices, gold stroke (DNA section 11:
     bars and lines stay muted gold; the printed note beside it carries
     the values, so nothing lives only in the chart)."""
@@ -277,7 +299,7 @@ def sparkline(history):
         x = pad + (w - 2 * pad) * i / (len(closes) - 1)
         y = h - pad - (h - 2 * pad) * (c - lo) / span
         pts.append(f"{x:.1f},{y:.1f}")
-    svg = (f'<svg class="spark" viewBox="0 0 {w} {h}" preserveAspectRatio="none" '
+    svg = (f'<svg class="{css_class}" viewBox="0 0 {w} {h}" preserveAspectRatio="none" '
            f'role="img" aria-label="Price history, {len(closes)} sessions">'
            f'<polyline points="{" ".join(pts)}" fill="none" stroke="#c9a227" '
            f'stroke-width="2" stroke-linejoin="round"/></svg>')
@@ -323,6 +345,24 @@ def line_svg(series_list, height=72, domain=None, css_class="spark"):
             f'role="img" aria-label="Line chart">{polylines}</svg>')
 
 
+def mood_dots_svg(window):
+    """Fewer than five reads: plot labeled dots instead of a line, so
+    two points do not render as a gold bar that looks like a divider.
+    Same fixed 0 to 100 domain as the line mode."""
+    w, h = 560, 82
+    dots = ""
+    for i, p in enumerate(window):
+        x = 30 + (w - 60) * (i / max(len(window) - 1, 1) if len(window) > 1 else 0.5)
+        if len(window) == 1:
+            x = w / 2
+        y = 56 - (float(p["score"]) / 100) * 36
+        dots += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="4.5" fill="#c9a227"/>'
+                 f'<text x="{x:.0f}" y="{y - 10:.0f}" text-anchor="middle">{num(p["score"], 1)}</text>'
+                 f'<text x="{x:.0f}" y="76" text-anchor="middle">{short_date(p["date"])}</text>')
+    return (f'<svg class="spark mood-svg" viewBox="0 0 {w} {h}" role="img" '
+            f'aria-label="Market mood reads">{dots}</svg>')
+
+
 def mood_trend_block(points):
     """The past 7 days of dated mood reads, on the fixed 0 to 100 scale
     the score itself uses, so the line's height is honest. Points are
@@ -340,7 +380,10 @@ def mood_trend_block(points):
         return (f'<p class="spark-note">Trend: one dated read so far, '
                 f'{short_date(p["date"])} at {num(p["score"], 1)}. The 7-day line '
                 f'builds as new reads land.</p>')
-    svg = line_svg([([p["score"] for p in window], "#c9a227")], height=64, domain=(0, 100))
+    if len(window) < 5:
+        svg = mood_dots_svg(window)
+    else:
+        svg = line_svg([([p["score"] for p in window], "#c9a227")], height=64, domain=(0, 100))
     first = window[0]
     note = (f'Trend, past 7 days: {short_date(first["date"])} {num(first["score"], 1)} '
             f'to {short_date(last["date"])} {num(last["score"], 1)} · Scale 0 to 100 · '
@@ -378,7 +421,7 @@ def compare_panel(history_1y, watch):
     note = (f'Weekly closes, {short_date(first_rows[0]["date"])}, {first_rows[0]["date"][:4]} to '
             f'{short_date(first_rows[-1]["date"])}, {first_rows[-1]["date"][:4]}. Each line starts '
             f'at 100, so the shapes compare; the levels are not prices.')
-    return (f'<h2 class="section">The past year, compared</h2>'
+    return (f'<h2 class="section" id="year">The past year, compared</h2>'
             f'<section class="panel">{svg}<div class="legend">{legend}</div>'
             f'<p class="spark-note">{note}</p></section>')
 
@@ -425,7 +468,7 @@ def mood_panel(mood, trend_points=None):
     </section>'''
 
 
-def alarm_panel(alarm):
+def alarm_panel(alarm, rates_history=None):
     """The four classic crash alarms from the Kohler reel, each with its
     current sourced reading. Values live in data/alarm-signals.json and
     refresh in the morning data pass; a failed refresh keeps the last
@@ -434,11 +477,22 @@ def alarm_panel(alarm):
         return ""
     rows = ""
     for s in alarm["signals"]:
+        threshold = (f'<p class="alarm-threshold">{s["threshold"]}</p>'
+                     if s.get("threshold") else "")
+        chart = ""
+        if "10-year" in s.get("label", "") and rates_history:
+            series = rates_history.get("DGS10") or []
+            if len(series) >= 2:
+                svg, _ = sparkline(series)
+                chart = (f'{svg}<p class="spark-note">One year of daily closes: '
+                         f'{short_date(series[0]["date"])}, {series[0]["date"][:4]} '
+                         f'{series[0]["close"]:.2f}% to {short_date(series[-1]["date"])}, '
+                         f'{series[-1]["date"][:4]} {series[-1]["close"]:.2f}%.</p>')
         rows += (f'<div class="alarm-row"><div class="alarm-top">'
                  f'<span class="alarm-label">{s["label"]}</span>'
                  f'<span class="chip {s.get("tone", "")}">{s["status"]}</span></div>'
                  f'<p class="alarm-value">{s["value"]}</p>'
-                 f'<p class="alarm-note">{s["note"]}</p>'
+                 f'<p class="alarm-note">{s["note"]}</p>{threshold}{chart}'
                  f'<p class="alarm-asof">As of {s["asOf"]}</p></div>')
     return (f'<section class="panel" aria-label="Classic alarm signals">{rows}'
             f'<p class="spark-note">{alarm.get("sourceNote", "")}</p></section>')
@@ -523,12 +577,30 @@ def price_marquee(watch, by_ticker):
             f'</div></div></div>')
 
 
-def overview_card(w, t):
+def market_strip_panel(strip):
+    """The market around the watchlist: index levels and the VIX from
+    data/market-strip.json (written by the merge script)."""
+    if not strip or not strip.get("items"):
+        return ""
+    cells = ""
+    for it in strip["items"]:
+        v = it["value"]
+        shown = f"{v:,.0f}" if it.get("fmt") == "index" else num(v, 1)
+        cells += (f'<div class="cell"><span>{it["label"]}</span>'
+                  f'<b>{shown}</b><span class="chg {cls_for(it.get("changePct"))}">'
+                  f'{pct(it.get("changePct"), 1)}</span></div>')
+    return (f'<section class="panel" aria-label="The market">'
+            f'<p class="plat">The market · {short_date(strip.get("asOf", ""))}</p>'
+            f'<div class="market-strip">{cells}</div></section>')
+
+
+def overview_card(w, t, history_1y=None):
     """One overview card. t is the snapshot row, or None for a watchlist
     name with no snapshot row yet (an honest stub, never invented data)."""
     ticker, name = w["ticker"], w["companyName"]
     role = w.get("roleLabel") or ""
     role_html = f'<p class="crole">{role}</p>' if role else ""
+    extras = ""
     if t is None:
         value = '<p class="nodata">Awaiting first pull</p>'
         strip = ""
@@ -545,10 +617,28 @@ def overview_card(w, t):
             if v:
                 cells += f'<div class="cell"><span>{label}</span><b class="{cls_for(t.get(key))}">{v}</b></div>'
         strip = f'<div class="strip">{cells}</div>' if cells else ""
+        # Card extras: year sparkline, distance from the year high, the
+        # NAV date for merged rows (FXAIX), and the fund's expense ratio.
+        series = (history_1y or {}).get(ticker) or []
+        if len(series) >= 2:
+            mini, _ = sparkline(series, "spark minispark")
+            extras += mini
+            hi = max(r["close"] for r in series)
+            if t.get("price") and hi:
+                dd = (t["price"] / hi - 1) * 100
+                if dd <= -0.5:
+                    extras += (f'<p class="ddline"><span class="{cls_for(dd)}">'
+                               f'{abs(dd):.0f}% below its year high</span> '
+                               f'({money(hi)})</p>')
+        if t.get("dataSource") and t.get("history"):
+            extras += (f'<p class="ddline">NAV as of '
+                       f'{short_date(t["history"][-1]["date"])}</p>')
+        if ticker in EXPENSE_RATIOS:
+            extras += f'<p class="ddline">Expense ratio {EXPENSE_RATIOS[ticker]}</p>'
     return f'''<article class="card">
       <div class="chead"><h3 class="ticker"><a href="#{ticker.lower()}">{ticker}</a></h3>
       <p class="cname">{name}</p>{role_html}</div>
-      <div class="cvalue">{value}{strip}</div>
+      <div class="cvalue">{value}{strip}{extras}</div>
       <div class="cfoot"><a href="#{ticker.lower()}">Full detail below</a></div>
     </article>'''
 
@@ -592,6 +682,7 @@ def detail_section(w, t, history_1y=None):
     rows += fact("RSI (14)", num(t.get("rsi"), 1))
     rows += fact("50-day average", money(t.get("sma50")))
     rows += fact("200-day average", money(t.get("sma200")))
+    rows += fact("Expense ratio", EXPENSE_RATIOS.get(ticker))
     rows += fact("Data source", t.get("dataSource"))
     if rows:
         panels.append(f'<div class="panel"><h4>Returns and trend</h4>{rows}</div>')
@@ -680,18 +771,30 @@ def main():
     history_1y = load_sidecar(HISTORY_1Y_FILE) or {}
     mood_history = load_sidecar(MOOD_HISTORY_FILE) or []
     alarm = load_sidecar(ALARM_FILE) or {}
+    strip_data = load_sidecar(MARKET_STRIP_FILE) or {}
+    rates_history = load_sidecar(RATES_HISTORY_FILE) or {}
     ten_year = next((s["value"] for s in alarm.get("signals", [])
                      if "10-year" in s.get("label", "")), "about 4.9%")
 
-    cards = "".join(overview_card(w, by_ticker.get(w["ticker"])) for w in watch)
+    cards = "".join(overview_card(w, by_ticker.get(w["ticker"]), history_1y)
+                    for w in watch)
     details = "".join(detail_section(w, by_ticker.get(w["ticker"]), history_1y)
                       for w in watch)
     marquee_html = price_marquee(watch, by_ticker)
+    strip_html = market_strip_panel(strip_data)
     compare_html = compare_panel(history_1y, watch)
-    alarm_html = alarm_panel(alarm)
-    alarm_block = (f'\n  <h2 class="section">Classic alarm signals</h2>\n  {alarm_html}'
+    alarm_html = alarm_panel(alarm, rates_history)
+    alarm_block = (f'\n  <h2 class="section" id="alarms">Classic alarm signals</h2>\n  {alarm_html}'
                    if alarm_html else "")
     edu_html = education_section(ten_year)
+    nav_links = '<a href="#mood">Mood</a>'
+    if alarm_html:
+        nav_links += '<a href="#alarms">Alarms</a>'
+    nav_links += '<a href="#overview">Overview</a>'
+    if compare_html:
+        nav_links += '<a href="#year">Year</a>'
+    nav_links += '<a href="#guide">Guide</a><a href="#detail">Detail</a>'
+    nav_html = f'<nav class="jumpnav" aria-label="Page sections">{nav_links}</nav>'
     asof = pretty_date(snap["asOfDate"])
     session = snap.get("sessionLabel", "")
 
@@ -716,18 +819,20 @@ def main():
     <p class="intro">The watchlist, A to Z, with the full board behind each name, a year of performance for each, the classic crash alarms read plainly, and a starter guide to shielding losses and preparing for the recovery.</p>
   </header>
   {marquee_html}
+  {nav_html}
+  {strip_html}
 
-  <h2 class="section">Market mood</h2>
+  <h2 class="section" id="mood">Market mood</h2>
   {mood_panel(snap.get("marketMood"), mood_history)}{alarm_block}
 
-  <h2 class="section">Overview</h2>
+  <h2 class="section" id="overview">Overview</h2>
   <div class="grid">{cards}</div>
   {compare_html}
 
-  <h2 class="section">For new investors</h2>
+  <h2 class="section" id="guide">For new investors</h2>
   {edu_html}
 
-  <h2 class="section">Detail</h2>
+  <h2 class="section" id="detail">Detail</h2>
   <div class="expand-row"><button type="button" onclick="setAllDetails(true)">Expand all</button><button type="button" onclick="setAllDetails(false)">Collapse all</button></div>
   {details}
 
