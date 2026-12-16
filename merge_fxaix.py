@@ -13,6 +13,10 @@ snapshot row, plus the weekly series into history-1y.json.
 Run it after every export, before build.py:
   ~/workspace/tools/zyra-venv/bin/python ~/workspace/stocks-site/merge_fxaix.py
 
+It also writes data/market-strip.json (S&P 500, Nasdaq Composite, VIX
+from the same Yahoo chart API), the market context band on the page.
+If the strip fetch fails, the last saved strip stays in place.
+
 CHANGE-ME:
 - SYMBOL and the API URL below are the obvious knobs if the fund or the
   mirror ever changes.
@@ -27,6 +31,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -127,6 +132,44 @@ def weekly_series(series):
     return out[-53:]
 
 
+def fetch_index(symbol):
+    """Latest two daily bars for an index symbol, for the market strip."""
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
+           f"{urllib.parse.quote(symbol, safe='')}?range=5d&interval=1d")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        payload = json.load(r)
+    result = payload["chart"]["result"][0]
+    ny = ZoneInfo("America/New_York")
+    bars = []
+    for ts, close in zip(result["timestamp"],
+                         result["indicators"]["quote"][0]["close"]):
+        if close is None:
+            continue
+        day = datetime.fromtimestamp(ts, ny).date().isoformat()
+        bars.append({"date": day, "close": float(close)})
+    return bars
+
+
+def write_market_strip():
+    items = []
+    for symbol, label, fmt in (("^GSPC", "S&P 500", "index"),
+                               ("^IXIC", "Nasdaq Composite", "index"),
+                               ("^VIX", "VIX", "vix")):
+        bars = fetch_index(symbol)
+        if len(bars) < 2:
+            raise ValueError(f"{symbol}: only {len(bars)} bars")
+        last, prev = bars[-1], bars[-2]
+        items.append({"label": label, "value": round(last["close"], 2),
+                      "changePct": pct_change(last["close"], prev["close"]),
+                      "asOf": last["date"], "fmt": fmt})
+    strip = {"asOf": items[0]["asOf"], "items": items}
+    path = os.path.join(HERE, "data", "market-strip.json")
+    json.dump(strip, open(path, "w"), indent=1)
+    print("market strip:", ", ".join(
+        f"{i['label']} {i['value']} ({i['changePct']:+.2f}%)" for i in items))
+
+
 def main():
     build_py = open(os.path.join(HERE, "build.py")).read()
     m = re.search(r'DATA_FILE = os\.path\.join\(HERE, "data", "([^"]+)"\)', build_py)
@@ -155,6 +198,10 @@ def main():
     print(f"{SYMBOL}: NAV {row['price']} on {series[-1]['date']}, "
           f"day {row['dayChangePct']:+.2f}%, 1y {row['return1y']:+.2f}%, "
           f"weekly points {len(hist[SYMBOL])}")
+    try:
+        write_market_strip()
+    except Exception as e:  # the strip keeps its last saved values
+        print(f"market strip skipped: {e}", file=sys.stderr)
     return 0
 
 
