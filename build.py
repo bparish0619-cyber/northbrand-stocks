@@ -12,6 +12,16 @@ CHANGE-ME:
 - DATA_FILE below points at the snapshot to render. When the Stocks board
   saves a newer snapshot, export it in the same shape
   ({"snapshot": ..., "watchlist": [...]}) and point DATA_FILE at it.
+  The export also carries "spaceSavedAt" (the later of the board's savedAt
+  and sentiSavedAt); the morning data pass compares it to decide whether
+  the page needs a re-export at all.
+- Sidecar data files in data/, all refreshed by the morning data pass:
+  history-1y.json (weekly closes, trailing year, per ticker, from Drillr),
+  mood-history.json (one point per dated SentiSense mood read), and
+  alarm-signals.json (the four classic crash alarms with sourced readings).
+  The "For new investors" section text lives in education_section() below;
+  its 10-year yield figure is injected from alarm-signals.json at build
+  time so it never goes stale silently.
 - Colors and type follow the Northbrand DNA (~/workspace/northbrand-hub/
   DESIGN.md): Ink background, Gold accent, Gold Bright for gold text on
   dark, Field Green / Brick dark variants for data meaning only.
@@ -26,6 +36,9 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(HERE, "data", "snapshot-2026-12-16.json")
+HISTORY_1Y_FILE = os.path.join(HERE, "data", "history-1y.json")
+MOOD_HISTORY_FILE = os.path.join(HERE, "data", "mood-history.json")
+ALARM_FILE = os.path.join(HERE, "data", "alarm-signals.json")
 OUT_FILE = os.path.join(HERE, "index.html")
 
 
@@ -187,6 +200,63 @@ CSS = """
   .lockup { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
   .lockup a { color: var(--gold-bright); text-decoration: none; }
   .lockup a:hover { text-decoration: underline; }
+
+  /* Price marquee: the hub's What's New ticker pattern (hub DESIGN DNA),
+     carrying the latest snapshot's prices instead of ship news. Class
+     names are marquee-* on purpose: plain .ticker already styles the
+     detail headings, and sharing it wrapped those headings in this
+     band's border (the stretched-pill bug, Dec 16). */
+  .marquee { display: flex; align-items: stretch; overflow: hidden; margin-top: 20px; }
+  .marquee-label { flex: none; display: flex; align-items: center; padding: 8px 16px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+  .marquee-view { flex: 1; display: flex; align-items: center; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+  .marquee-track { display: flex; width: max-content; white-space: nowrap; animation: ticker-scroll 45s linear infinite; }
+  .tk-group { display: flex; align-items: center; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  .tk-item { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px; color: var(--muted); font-size: 13.5px; text-decoration: none; }
+  .tk-item strong { color: var(--text); font-weight: 600; }
+  .tk-sep { color: var(--gold); padding: 0 4px; }
+  @keyframes ticker-scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .marquee-view { overflow-x: auto; }
+    .tk-dup { display: none; }
+  }
+
+  /* Collapsible detail: header and price stay visible; the panel grid
+     sits inside a native details element, closed on first open. */
+  .dd { margin-top: 14px; }
+  .dd-sum { cursor: pointer; color: var(--gold-bright); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; padding: 8px 0 2px; }
+  .dd .dgrid { margin-top: 10px; }
+  .expand-row { display: flex; gap: 10px; margin: 0 0 6px; }
+  .expand-row button { background: none; border: 1px solid var(--line); color: var(--gold-bright); border-radius: 999px; padding: 5px 14px; font-size: 13px; cursor: pointer; }
+  .expand-row button:hover { border-color: var(--gold); }
+
+  /* Year comparison chart (normalized lines) */
+  .compare-svg { width: 100%; height: 190px; display: block; }
+  .legend { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 20px; }
+  .lg-row { display: flex; align-items: baseline; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .swatch { flex: none; width: 10px; height: 10px; border-radius: 2px; position: relative; top: 1px; }
+
+  /* Alarm signals */
+  .alarm-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .alarm-row:first-child { padding-top: 2px; }
+  .alarm-row:last-of-type { border-bottom: 0; }
+  .alarm-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .alarm-label { font-weight: 600; }
+  .alarm-value { margin: 2px 0 0; font-size: 25px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .alarm-note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .alarm-asof { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .chip { flex: none; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.high { color: var(--down); border-color: var(--down); }
+  .chip.watch { color: var(--gold-bright); border-color: var(--gold); }
+
+  /* New investor guide */
+  .edu-card h4 { margin: 0 0 10px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-bright); font-weight: 600; }
+  .edu-card p { margin: 0 0 10px; font-size: 14px; }
+  .edu-card p:last-child { margin-bottom: 0; }
+  .edu-card ol, .edu-card ul { margin: 0 0 10px; padding-left: 20px; font-size: 14px; }
+  .edu-card li { margin: 4px 0; }
+  .plat { margin: 0 0 6px; font-weight: 700; }
 """
 
 
@@ -220,7 +290,120 @@ def sparkline(history):
     return svg, note
 
 
-def mood_panel(mood):
+def load_sidecar(path):
+    """Sidecar data files are optional: a missing one degrades the page
+    (a panel is skipped) rather than breaking the build."""
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def line_svg(series_list, height=72, domain=None, css_class="spark"):
+    """Multi-series inline SVG line chart. series_list is a list of
+    (values, color) pairs sharing one x axis. Values are printed in the
+    notes beside the chart, so nothing lives only in the drawing."""
+    w, h, pad = 560, height, 4
+    all_vals = [v for vals, _ in series_list for v in vals]
+    if len(all_vals) < 2:
+        return ""
+    lo, hi = domain if domain else (min(all_vals), max(all_vals))
+    span = (hi - lo) or 1
+    polylines = ""
+    for vals, color in series_list:
+        pts = []
+        for i, c in enumerate(vals):
+            x = pad + (w - 2 * pad) * i / (len(vals) - 1)
+            y = h - pad - (h - 2 * pad) * (c - lo) / span
+            pts.append(f"{x:.1f},{y:.1f}")
+        polylines += (f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" '
+                      f'stroke-width="2" stroke-linejoin="round"/>')
+    return (f'<svg class="{css_class}" viewBox="0 0 {w} {h}" preserveAspectRatio="none" '
+            f'role="img" aria-label="Line chart">{polylines}</svg>')
+
+
+def mood_trend_block(points):
+    """The past 7 days of dated mood reads, on the fixed 0 to 100 scale
+    the score itself uses, so the line's height is honest. Points are
+    dated reads the board saved; the line grows as new reads land."""
+    if not points:
+        return ""
+    pts = sorted(points, key=lambda p: p["date"])
+    last = pts[-1]
+    y, m, d = (int(x) for x in last["date"].split("-"))
+    from datetime import timedelta
+    cutoff = (date(y, m, d) - timedelta(days=6)).isoformat()
+    window = [p for p in pts if p["date"] >= cutoff] or pts[-2:]
+    if len(window) < 2:
+        p = window[-1]
+        return (f'<p class="spark-note">Trend: one dated read so far, '
+                f'{short_date(p["date"])} at {num(p["score"], 1)}. The 7-day line '
+                f'builds as new reads land.</p>')
+    svg = line_svg([([p["score"] for p in window], "#c9a227")], height=64, domain=(0, 100))
+    first = window[0]
+    note = (f'Trend, past 7 days: {short_date(first["date"])} {num(first["score"], 1)} '
+            f'to {short_date(last["date"])} {num(last["score"], 1)} · Scale 0 to 100 · '
+            f'One point per dated read; the line grows as reads accumulate.')
+    return f'{svg}<p class="spark-note">{note}</p>'
+
+
+# CHANGE-ME: line colors for the year comparison chart. Gold first (the
+# house accent), then the data-meaning colors, paper last for contrast.
+COMPARE_COLORS = {"AMAT": "#e8b33c", "SCHD": "#45a877", "VOO": "#f4f3ec",
+                  "VTI": "#7ea6c9", "VXUS": "#e88a75", "FXAIX": "#a7aabc",
+                  "SMH": "#b48ec7"}
+
+
+def compare_panel(history_1y, watch):
+    """Every name's year on one chart, each line rebased to 100 at the
+    first weekly close, so shapes compare across very different prices.
+    The 21st Market Watchlist pattern, in the page's own static SVG."""
+    series, legend = [], ""
+    for w in watch:
+        rows = (history_1y or {}).get(w["ticker"]) or []
+        if len(rows) < 2:
+            continue
+        base = rows[0]["close"]
+        norm = [c["close"] / base * 100 for c in rows]
+        color = COMPARE_COLORS.get(w["ticker"], "#c9a227")
+        series.append((norm, color))
+        change = (rows[-1]["close"] / base - 1) * 100
+        legend += (f'<div class="lg-row"><span class="swatch" style="background:{color}"></span>'
+                   f'<span>{w["ticker"]}</span><b class="{cls_for(change)}">{pct(change, 1)}</b></div>')
+    if len(series) < 2:
+        return ""
+    svg = line_svg(series, height=190, css_class="compare-svg")
+    first_rows = next(iter(history_1y.values()))
+    note = (f'Weekly closes, {short_date(first_rows[0]["date"])}, {first_rows[0]["date"][:4]} to '
+            f'{short_date(first_rows[-1]["date"])}, {first_rows[-1]["date"][:4]}. Each line starts '
+            f'at 100, so the shapes compare; the levels are not prices.')
+    return (f'<h2 class="section">The past year, compared</h2>'
+            f'<section class="panel">{svg}<div class="legend">{legend}</div>'
+            f'<p class="spark-note">{note}</p></section>')
+
+
+def year_panel(ticker, series):
+    """One name's year: weekly closes with the year's change, high and
+    low printed as text beside the chart."""
+    if not series or len(series) < 2:
+        return ""
+    svg, _ = sparkline(series)
+    closes = [r["close"] for r in series]
+    change = (closes[-1] / closes[0] - 1) * 100
+    hi_i = closes.index(max(closes))
+    lo_i = closes.index(min(closes))
+    note = (f'{len(series)} weekly closes: {short_date(series[0]["date"])}, {series[0]["date"][:4]} '
+            f'{money(closes[0])} to {short_date(series[-1]["date"])}, {series[-1]["date"][:4]} '
+            f'{money(closes[-1])} · '
+            f'Year <span class="{cls_for(change)}">{pct(change, 1)}</span> · '
+            f'High {money(max(closes))} on {short_date(series[hi_i]["date"])} · '
+            f'Low {money(min(closes))} on {short_date(series[lo_i]["date"])}')
+    return (f'<div class="panel"><h4>Past year</h4>{svg}'
+            f'<p class="spark-note">{note}</p></div>')
+
+
+def mood_panel(mood, trend_points=None):
     if not mood:
         return ""
     items = "".join(
@@ -233,11 +416,111 @@ def mood_panel(mood):
                    f'Coolest sector: {mood.get("coolestSector", "")}</p>')
     weekly = pct(mood.get("weeklyChange"), 1)
     weekly_txt = f' · {weekly} this week' if weekly else ""
+    trend = mood_trend_block(trend_points)
+    trend_html = f'<div style="margin-top:14px">{trend}</div>' if trend else ""
     return f'''<section class="panel" aria-label="Market mood">
       <div class="mood-head"><span class="mood-phase">{mood.get("phase", "")}</span>
       <span class="mood-score">Market mood {num(mood.get("score"), 1)} of 100, {mood.get("trend", "")}{weekly_txt} · SentiSense, {short_date(mood.get("asOf", ""))}</span></div>
-      <div class="mood-grid">{items}</div>{sectors}
+      <div class="mood-grid">{items}</div>{sectors}{trend_html}
     </section>'''
+
+
+def alarm_panel(alarm):
+    """The four classic crash alarms from the Kohler reel, each with its
+    current sourced reading. Values live in data/alarm-signals.json and
+    refresh in the morning data pass; a failed refresh keeps the last
+    reading with its date rather than blanking the panel."""
+    if not alarm or not alarm.get("signals"):
+        return ""
+    rows = ""
+    for s in alarm["signals"]:
+        rows += (f'<div class="alarm-row"><div class="alarm-top">'
+                 f'<span class="alarm-label">{s["label"]}</span>'
+                 f'<span class="chip {s.get("tone", "")}">{s["status"]}</span></div>'
+                 f'<p class="alarm-value">{s["value"]}</p>'
+                 f'<p class="alarm-note">{s["note"]}</p>'
+                 f'<p class="alarm-asof">As of {s["asOf"]}</p></div>')
+    return (f'<section class="panel" aria-label="Classic alarm signals">{rows}'
+            f'<p class="spark-note">{alarm.get("sourceNote", "")}</p></section>')
+
+
+def education_section(ten_year_value):
+    """The new-investor guide: what the gauges mean, where money parks
+    defensively, how to prepare for a crash and the resurgence, and the
+    exact moves on Fidelity, Vanguard, and Empower. Static text on
+    purpose (CHANGE-ME: edit here); the one live figure, the 10-year
+    yield, is injected from the alarm file. Education, not advice."""
+    return f'''<div style="display:grid;gap:12px">
+    <section class="panel edu-card"><h4>What the gauges can and cannot tell you</h4>
+      <p>Market mood measures the crowd's feelings right now. It is a thermometer for panic and euphoria, not a forecast, and it can swing in a week.</p>
+      <p>The four alarms measure price and pressure instead: how expensive stocks are against earnings and against the whole economy, and how hard interest rates are pushing back. All four are lit at once right now, which is rare.</p>
+      <p>Here is the catch every honest guide owes you: these gauges can stay in the red for years. Valuations looked stretched for most of the last decade while the market kept rising, and the alarms have no timing value. They argue for being prepared, never for a dated prediction.</p>
+    </section>
+    <section class="panel edu-card"><h4>Where money parks when it hides</h4>
+      <div class="fact"><span class="fl">Cash and money market funds</span><span class="fv" style="max-width:62%;text-align:left">Aim to hold $1.00 a share, pay interest monthly, and stay available the next day. The yield floats with the Fed's rate, about 4% in December 2026, and falls when the Fed cuts.</span></div>
+      <div class="fact"><span class="fl">Treasury bills, 4 to 52 weeks</span><span class="fv" style="max-width:62%;text-align:left">Lent directly to the US Treasury and bought at a discount. The short life means the price barely moves. Ladder them, some maturing every month, so cash keeps freeing up.</span></div>
+      <div class="fact"><span class="fl">I Bonds</span><span class="fv" style="max-width:62%;text-align:left">US savings bonds whose rate follows inflation, bought at TreasuryDirect. Limit $10,000 a year per person electronically, and the money is locked for 12 months: a shield you set up early, not a last-minute move.</span></div>
+      <div class="fact"><span class="fl">Intermediate Treasuries, 2 to 10 years</span><span class="fv" style="max-width:62%;text-align:left">The classic crash hedge when a crash arrives with falling rates, because their prices rise as yields drop. The 10-year pays {ten_year_value} today (see the alarms above).</span></div>
+      <div class="fact"><span class="fl">Long Treasuries, 20 to 30 years</span><span class="fv" style="max-width:62%;text-align:left">The strongest hedge in a deflationary crash, the riskiest in an inflationary one. In 2022 stocks and long bonds fell together, because that shock was inflation. Size them with that in mind.</span></div>
+      <div class="fact"><span class="fl">Not shields</span><span class="fv" style="max-width:62%;text-align:left">High-yield ("junk") bonds fall alongside stocks. Inverse and leveraged funds reset daily and are trading tools. And selling everything after the drop locks the loss in.</span></div>
+    </section>
+    <section class="panel edu-card"><h4>Preparing for a crash, and for the resurgence</h4>
+      <ul>
+        <li>Keep an emergency fund outside the market first. Money you will need within about three years does not belong in stocks at all.</li>
+        <li>Write the plan down while you are calm: what you own, why, and the rule that would change it.</li>
+        <li>Decide your defensive share in advance, and the trigger for moving back. The hardest trade in a crash is buying again; a written rule makes it mechanical.</li>
+        <li>Keep some dry powder. Recoveries begin while the headlines are still bad, and the strongest days tend to cluster right next to the worst ones, which is why sitting out is so costly.</li>
+        <li>Rebalance on a schedule or on bands (for example, when an allocation drifts five points), not on feelings.</li>
+        <li>Expect the round trip. Every US crash so far has eventually been followed by new highs, but "eventually" has meant months in some cases and years in others. The shield's job is to keep you in the game, not to dodge every loss.</li>
+      </ul>
+    </section>
+    <section class="panel edu-card"><h4>Moving money at Fidelity, Vanguard, or Empower</h4>
+      <p class="plat">Fidelity (brokerage or IRA)</p>
+      <ol>
+        <li>For a mutual fund, use Exchange to move directly into a money market or Treasury fund in one step. For stocks and ETFs, sell, and the proceeds land in your core position.</li>
+        <li>The core position is itself a government money market fund (SPAXX for most accounts, about 3.7% in mid-December 2026), so sold cash is already parked and earning.</li>
+        <li>For Treasuries themselves: Trade, then Fixed Income, then T-bills at auction or on the secondary market. Auto Roll rebuys at maturity, so a ladder maintains itself.</li>
+        <li>Fund orders placed before 16:00 ET get that day's price; after that, the next business day's.</li>
+      </ol>
+      <p class="plat">Vanguard</p>
+      <ol>
+        <li>Use Exchange rather than sell-then-buy to move a fund balance in one step; it prices at the next 16:00 ET close.</li>
+        <li>Sale proceeds land in the settlement fund, VMFXX (Federal Money Market, about 4.0%). One exchange further, VUSXX holds Treasuries only (about 4.1%, $3,000 minimum), and its income is exempt from state income tax.</li>
+        <li>For T-bills themselves: Buy and sell, then Bonds, then Treasuries, at auction with no commission or on the secondary market.</li>
+      </ol>
+      <p class="plat">Empower (workplace 401(k) or 403(b))</p>
+      <ol>
+        <li>A workplace plan has no individual T-bills to buy; you move between the funds on your plan's menu. Look for Manage investments, then a transfer of your existing balance.</li>
+        <li>The defensive seats are usually a stable value fund or a money market fund, with a short-term bond fund one step less defensive. Every plan's lineup differs, so check your own menu.</li>
+        <li>Moving the existing balance and redirecting future paycheck contributions are two separate elections. Set both if you mean both.</li>
+        <li>Mind the fine print: transfers price at the day's close, stable value funds usually carry an equity wash rule (about 90 days in a non-competing fund before the money can move into a money market or short bond fund), and frequent-trading rules can block a quick round trip.</li>
+      </ol>
+      <p>Moves inside an IRA or 401(k) create no immediate tax bill. In a taxable brokerage account, selling can realize capital gains, so when in doubt, make the defensive move inside the retirement account first. Yields quoted here were checked December 16, 2026 and move daily.</p>
+    </section>
+    </div>'''
+
+
+def price_marquee(watch, by_ticker):
+    """The hub's ticker marquee carrying this page's prices: one group of
+    items, duplicated for the loop, each linking to its detail section."""
+    items = ""
+    for w in watch:
+        t = by_ticker.get(w["ticker"])
+        if not t or not t.get("dataAvailable"):
+            continue
+        day = pct(t.get("dayChangePct"))
+        items += (f'<a class="tk-item" href="#{w["ticker"].lower()}"><strong>{w["ticker"]}</strong>'
+                  f'<span>{money(t.get("price"))}</span>'
+                  f'<span class="{cls_for(t.get("dayChangePct"))}">{day}</span></a>'
+                  f'<span class="tk-sep" aria-hidden="true">·</span>')
+    if not items:
+        return ""
+    dup = items.replace('class="tk-item"', 'class="tk-item" tabindex="-1"')
+    return (f'<div class="marquee" role="region" aria-label="Latest prices">'
+            f'<span class="marquee-label">Latest</span><div class="marquee-view">'
+            f'<div class="marquee-track"><span class="tk-group">{items}</span>'
+            f'<span class="tk-group tk-dup" aria-hidden="true">{dup}</span>'
+            f'</div></div></div>')
 
 
 def overview_card(w, t):
@@ -270,7 +553,7 @@ def overview_card(w, t):
     </article>'''
 
 
-def detail_section(w, t):
+def detail_section(w, t, history_1y=None):
     ticker, name = w["ticker"], w["companyName"]
     role = w.get("roleLabel") or ""
     sub = f'{name} · {role}' if role else name
@@ -279,17 +562,24 @@ def detail_section(w, t):
                 '<p class="signal">New to the watchlist. Figures land with the next data pull.</p>'
                 '</div></div>')
         return (f'<section class="detail" id="{ticker.lower()}"><h3>{ticker}</h3>'
-                f'<p class="dsub">{sub}</p>{body}'
+                f'<p class="dsub">{sub}</p>'
+                f'<details class="dd"><summary class="dd-sum">Full detail</summary>{body}</details>'
                 '<p class="backtop"><a href="#top">Back to top</a></p></section>')
     if not t.get("dataAvailable"):
         note = t.get("unavailableNote") or "No figures are available for this name."
         body = (f'<div class="dgrid"><div class="panel"><h4>Status</h4>'
                 f'<p class="signal">{note}</p></div></div>')
         return (f'<section class="detail" id="{ticker.lower()}"><h3>{ticker}</h3>'
-                f'<p class="dsub">{sub}</p>{body}'
+                f'<p class="dsub">{sub}</p>'
+                f'<details class="dd"><summary class="dd-sum">Full detail</summary>{body}</details>'
                 '<p class="backtop"><a href="#top">Back to top</a></p></section>')
 
     panels = []
+
+    # Past year (weekly closes from Drillr), first in the grid
+    year = year_panel(ticker, (history_1y or {}).get(ticker) or [])
+    if year:
+        panels.append(year)
 
     # Returns and trend
     rows = ""
@@ -302,6 +592,7 @@ def detail_section(w, t):
     rows += fact("RSI (14)", num(t.get("rsi"), 1))
     rows += fact("50-day average", money(t.get("sma50")))
     rows += fact("200-day average", money(t.get("sma200")))
+    rows += fact("Data source", t.get("dataSource"))
     if rows:
         panels.append(f'<div class="panel"><h4>Returns and trend</h4>{rows}</div>')
 
@@ -354,11 +645,12 @@ def detail_section(w, t):
         signal = f'<p class="signal">{s["topSignal"]}</p>' if s.get("topSignal") else ""
         panels.append(f'<div class="panel"><h4>Sentiment</h4>{signal}{rows}</div>')
 
-    # Price history
-    svg, note = sparkline(t.get("history") or [])
-    if svg:
-        panels.append(f'<div class="panel"><h4>Price history</h4>{svg}'
-                      f'<p class="spark-note">{note}</p></div>')
+    # Price history (daily sessions), only when the year view is absent
+    if not year:
+        svg, note = sparkline(t.get("history") or [])
+        if svg:
+            panels.append(f'<div class="panel"><h4>Price history</h4>{svg}'
+                          f'<p class="spark-note">{note}</p></div>')
 
     # News
     news = t.get("news") or []
@@ -374,7 +666,8 @@ def detail_section(w, t):
     return (f'<section class="detail" id="{ticker.lower()}"><h3>{ticker}</h3>'
             f'<p class="dsub">{sub}</p>'
             f'<p class="dsub">{price_line}</p>'
-            f'<div class="dgrid">{"".join(panels)}</div>'
+            f'<details class="dd"><summary class="dd-sum">Full detail</summary>'
+            f'<div class="dgrid">{"".join(panels)}</div></details>'
             '<p class="backtop"><a href="#top">Back to top</a></p></section>')
 
 
@@ -384,8 +677,21 @@ def main():
     watch = sorted(data["watchlist"], key=lambda w: w["ticker"])
     by_ticker = {t["ticker"]: t for t in snap["tickers"]}
 
+    history_1y = load_sidecar(HISTORY_1Y_FILE) or {}
+    mood_history = load_sidecar(MOOD_HISTORY_FILE) or []
+    alarm = load_sidecar(ALARM_FILE) or {}
+    ten_year = next((s["value"] for s in alarm.get("signals", [])
+                     if "10-year" in s.get("label", "")), "about 4.9%")
+
     cards = "".join(overview_card(w, by_ticker.get(w["ticker"])) for w in watch)
-    details = "".join(detail_section(w, by_ticker.get(w["ticker"])) for w in watch)
+    details = "".join(detail_section(w, by_ticker.get(w["ticker"]), history_1y)
+                      for w in watch)
+    marquee_html = price_marquee(watch, by_ticker)
+    compare_html = compare_panel(history_1y, watch)
+    alarm_html = alarm_panel(alarm)
+    alarm_block = (f'\n  <h2 class="section">Classic alarm signals</h2>\n  {alarm_html}'
+                   if alarm_html else "")
+    edu_html = education_section(ten_year)
     asof = pretty_date(snap["asOfDate"])
     session = snap.get("sessionLabel", "")
 
@@ -407,23 +713,45 @@ def main():
     <!-- CHANGE-ME: figures come from the snapshot named in build.py;
          this stamp and the footer credit move with the data. -->
     <p class="stamp">{session} · Data via Drillr, sentiment via SentiSense</p>
-    <p class="intro">The watchlist, A to Z, with the full board behind each name: returns, trend, valuation, analyst view, sentiment, price history, and the latest news.</p>
+    <p class="intro">The watchlist, A to Z, with the full board behind each name, a year of performance for each, the classic crash alarms read plainly, and a starter guide to shielding losses and preparing for the recovery.</p>
   </header>
+  {marquee_html}
 
   <h2 class="section">Market mood</h2>
-  {mood_panel(snap.get("marketMood"))}
+  {mood_panel(snap.get("marketMood"), mood_history)}{alarm_block}
 
   <h2 class="section">Overview</h2>
   <div class="grid">{cards}</div>
+  {compare_html}
+
+  <h2 class="section">For new investors</h2>
+  {edu_html}
 
   <h2 class="section">Detail</h2>
+  <div class="expand-row"><button type="button" onclick="setAllDetails(true)">Expand all</button><button type="button" onclick="setAllDetails(false)">Collapse all</button></div>
   {details}
 
   <footer>
-    <p class="credit">Closing data from Drillr and SentiSense as of {asof}. Information only, not investment advice.</p>
+    <p class="credit">Closing data from Drillr and SentiSense as of {asof}. Alarm readings: FRED (Federal Reserve Bank of St. Louis), Robert Shiller's dataset, and Federal Reserve Z.1 with BEA data. Education only, not investment advice.</p>
     <p class="lockup">A Northbrand Collective project · <a href="https://northbrand.net">northbrand.net</a></p>
   </footer>
 </div>
+<script>
+function setAllDetails(open) {{ document.querySelectorAll('details.dd').forEach(function (d) {{ d.open = open; }}); }}
+function openFromHash() {{
+  var id = location.hash.slice(1); if (!id) return;
+  var s = document.getElementById(id); if (!s) return;
+  var d = s.querySelector('details.dd'); if (d) d.open = true;
+}}
+window.addEventListener('hashchange', openFromHash);
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {{
+  a.addEventListener('click', function () {{
+    var s = document.getElementById(a.getAttribute('href').slice(1));
+    if (s) {{ var d = s.querySelector('details.dd'); if (d) d.open = true; }}
+  }});
+}});
+openFromHash();
+</script>
 </body>
 </html>
 """
