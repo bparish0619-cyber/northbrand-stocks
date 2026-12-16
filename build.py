@@ -243,6 +243,7 @@ CSS = """
   .alarm-threshold { margin: 8px 0 0; font-size: 13.5px; color: var(--gold-bright); }
   .mood-svg text { fill: var(--muted); font-size: 12px; }
   h2.section, section.detail { scroll-margin-top: 96px; }
+  .refresh-note { color: var(--muted); font-size: 13.5px; margin: 8px 0 0; }
 
   /* Collapsible detail: header and price stay visible; the panel grid
      sits inside a native details element, closed on first open. */
@@ -816,7 +817,8 @@ def main():
     <!-- CHANGE-ME: figures come from the snapshot named in build.py;
          this stamp and the footer credit move with the data. -->
     <p class="stamp">{session} · Data via Drillr, sentiment via SentiSense</p>
-    <p class="intro">The watchlist, A to Z, with the full board behind each name, a year of performance for each, the classic crash alarms read plainly, and a starter guide to shielding losses and preparing for the recovery.</p>
+    <p class="refresh-note">Not a live feed. This page refreshes three times each weekday, at 08:50, 11:50, and 15:20 Central.</p>
+    <p class="intro">This page tracks the six stocks and funds I follow. Prices and a year of history for each, four classic crash warning signs, and a short guide for new investors on getting through a market drop.</p>
   </header>
   {marquee_html}
   {nav_html}
