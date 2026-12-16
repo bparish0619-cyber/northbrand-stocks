@@ -2,48 +2,48 @@
  "snapshot": {
   "asOfDate": "2026-12-16",
   "marketMood": {
-   "asOf": "2026-12-15",
+   "asOf": "2026-12-16",
    "components": [
     {
      "label": "Social Sentiment",
      "phase": "Neutral",
-     "value": 53.2
+     "value": 54.9
     },
     {
      "label": "Market Direction",
      "phase": "Extreme Fear",
-     "value": 2.2
+     "value": 5.6
     },
     {
      "label": "Risk Appetite",
      "phase": "Extreme Fear",
-     "value": 9.3
+     "value": 14
     },
     {
      "label": "Social Momentum",
      "phase": "Extreme Fear",
-     "value": 7.7
+     "value": 5.5
     },
     {
      "label": "S&P 500 Trend",
      "phase": "Extreme Fear",
-     "value": 9.3
+     "value": 11.1
     },
     {
      "label": "Options Flow",
      "phase": "Anxiety",
-     "value": 34.5
+     "value": 30.8
     }
    ],
-   "coolestSector": "Consumer Staples",
-   "hottestSector": "Communication Services",
+   "coolestSector": "Consumer Discretionary",
+   "hottestSector": "Real Estate",
    "phase": "Fear",
-   "score": 20.4,
+   "score": 21.8,
    "trend": "cooling",
-   "weeklyChange": -10.2
+   "weeklyChange": -11.7
   },
-  "sentiAsOf": "2026-12-15",
-  "sessionLabel": "Open check · Wed, Dec 16, 2026",
+  "sentiAsOf": "2026-12-16",
+  "sessionLabel": "Open check \u00b7 Wed, Dec 16, 2026",
   "tickers": [
    {
     "buyCount": 10,
@@ -464,7 +464,7 @@
       "date": "2026-12-11",
       "source": "Drillr news",
       "summary": "Applied Materials reported strong fiscal 2026 revenue and earnings growth, repurchased $3.18 billion in shares, maintained its $0.53 quarterly dividend, and saw its stock fluctuate in recent trading.",
-      "title": "Applied Materials’ Fiscal 2026 Results and Share Performance",
+      "title": "Applied Materials\u2019 Fiscal 2026 Results and Share Performance",
       "url": "https://www.semiconductor-digest.com/applies-materials-introduces-veritysem-20-adds-intel-to-epic-center-partnerships/"
      },
      {
@@ -495,7 +495,7 @@
     "return6m": -48.19351319008148,
     "returnYtd": 14.54920424919257,
     "revenueGrowthPct": 21.42554991539763,
-    "roleLabel": "Satellite holding · Fidelity brokerage",
+    "roleLabel": "Satellite holding \u00b7 Fidelity brokerage",
     "rsi": 38.87114178082987,
     "sellCount": 0,
     "senti": {
@@ -503,7 +503,7 @@
      "dimensions": [
       {
        "label": "Crowd sentiment",
-       "percentile": 56
+       "percentile": 78
       },
       {
        "label": "Smart money",
@@ -527,11 +527,11 @@
       },
       {
        "label": "Technicals",
-       "percentile": 25
+       "percentile": 26
       }
      ],
-     "insiderBuyDollars": 0,
-     "insiderSellDollars": 0,
+     "insiderBuyDollars": null,
+     "insiderSellDollars": null,
      "insiderTxCount": null,
      "lastEpsSurprisePct": 2.46,
      "nextEarningsDate": "2027-02-11",
@@ -541,18 +541,18 @@
      "optionsMaxPain": 340,
      "optionsPutCall": 2.36,
      "optionsSentiment": -0.89,
-     "ratingAsOf": "2026-12-15",
+     "ratingAsOf": "2026-12-16",
      "ratingLetter": "C",
-     "ratingPercentile": 48.9,
-     "ratingScore": 37.4,
-     "scoreAvg30d": 3.3,
+     "ratingPercentile": 61.7,
+     "ratingScore": 50.1,
+     "scoreAvg30d": 4,
      "scoreLabel": "Neutral",
-     "scoreLatest": 18.6,
-     "scoreTrend": "warming",
-     "sentimentAvg30d": 0.16,
+     "scoreLatest": 0.3,
+     "scoreTrend": "cooling",
+     "sentimentAvg30d": 0.17,
      "sentimentLabel": "positive",
-     "sentimentLatest": 0.44,
-     "topSignal": "AMAT sentiment reads bullish (0.33) while the share price fell 4.1% on Dec 14"
+     "sentimentLatest": 0.11,
+     "topSignal": "AMAT sentiment reads bullish (0.40) while the share price fell 2.4% on Dec 15"
     },
     "sma200": 444.0772500000001,
     "sma50": 375.958,
@@ -564,31 +564,432 @@
     "buyCount": null,
     "companyName": "Fidelity 500 Index Fund",
     "consensus": null,
-    "dataAvailable": false,
-    "dayChangePct": null,
+    "dataAvailable": true,
+    "dayChangePct": -1.2950705093943915,
     "dividendYieldPct": null,
     "epsGrowthPct": null,
     "grossMarginPct": null,
-    "history": [],
+    "history": [
+     {
+      "date": "2026-07-27",
+      "close": 257.69
+     },
+     {
+      "date": "2026-07-28",
+      "close": 258.23
+     },
+     {
+      "date": "2026-07-29",
+      "close": 254.32
+     },
+     {
+      "date": "2026-07-30",
+      "close": 258.54
+     },
+     {
+      "date": "2026-07-31",
+      "close": 260.37
+     },
+     {
+      "date": "2026-08-03",
+      "close": 264.23
+     },
+     {
+      "date": "2026-08-04",
+      "close": 268.96
+     },
+     {
+      "date": "2026-08-05",
+      "close": 268.51
+     },
+     {
+      "date": "2026-08-06",
+      "close": 268.04
+     },
+     {
+      "date": "2026-08-07",
+      "close": 269.71
+     },
+     {
+      "date": "2026-08-10",
+      "close": 269.58
+     },
+     {
+      "date": "2026-08-11",
+      "close": 268.72
+     },
+     {
+      "date": "2026-08-12",
+      "close": 269.44
+     },
+     {
+      "date": "2026-08-13",
+      "close": 271.2
+     },
+     {
+      "date": "2026-08-14",
+      "close": 270.77
+     },
+     {
+      "date": "2026-08-17",
+      "close": 269.39
+     },
+     {
+      "date": "2026-08-18",
+      "close": 267.54
+     },
+     {
+      "date": "2026-08-19",
+      "close": 268.13
+     },
+     {
+      "date": "2026-08-20",
+      "close": 265.83
+     },
+     {
+      "date": "2026-08-21",
+      "close": 267.0
+     },
+     {
+      "date": "2026-08-24",
+      "close": 266.26
+     },
+     {
+      "date": "2026-08-25",
+      "close": 267.12
+     },
+     {
+      "date": "2026-08-26",
+      "close": 267.07
+     },
+     {
+      "date": "2026-08-27",
+      "close": 268.99
+     },
+     {
+      "date": "2026-08-28",
+      "close": 268.33
+     },
+     {
+      "date": "2026-08-31",
+      "close": 267.46
+     },
+     {
+      "date": "2026-09-01",
+      "close": 265.58
+     },
+     {
+      "date": "2026-09-02",
+      "close": 266.8
+     },
+     {
+      "date": "2026-09-03",
+      "close": 269.64
+     },
+     {
+      "date": "2026-09-04",
+      "close": 268.67
+     },
+     {
+      "date": "2026-09-08",
+      "close": 267.11
+     },
+     {
+      "date": "2026-09-09",
+      "close": 265.83
+     },
+     {
+      "date": "2026-09-10",
+      "close": 264.3
+     },
+     {
+      "date": "2026-09-11",
+      "close": 266.59
+     },
+     {
+      "date": "2026-09-14",
+      "close": 265.31
+     },
+     {
+      "date": "2026-09-15",
+      "close": 264.16
+     },
+     {
+      "date": "2026-09-16",
+      "close": 262.99
+     },
+     {
+      "date": "2026-09-17",
+      "close": 265.99
+     },
+     {
+      "date": "2026-09-18",
+      "close": 266.43
+     },
+     {
+      "date": "2026-09-21",
+      "close": 270.43
+     },
+     {
+      "date": "2026-09-22",
+      "close": 270.43
+     },
+     {
+      "date": "2026-09-23",
+      "close": 268.39
+     },
+     {
+      "date": "2026-09-24",
+      "close": 268.33
+     },
+     {
+      "date": "2026-09-25",
+      "close": 269.7
+     },
+     {
+      "date": "2026-09-28",
+      "close": 267.62
+     },
+     {
+      "date": "2026-09-29",
+      "close": 267.17
+     },
+     {
+      "date": "2026-09-30",
+      "close": 266.53
+     },
+     {
+      "date": "2026-10-01",
+      "close": 267.05
+     },
+     {
+      "date": "2026-10-02",
+      "close": 268.32
+     },
+     {
+      "date": "2026-10-05",
+      "close": 270.11
+     },
+     {
+      "date": "2026-10-06",
+      "close": 271.69
+     },
+     {
+      "date": "2026-10-07",
+      "close": 271.1
+     },
+     {
+      "date": "2026-10-08",
+      "close": 269.83
+     },
+     {
+      "date": "2026-10-09",
+      "close": 271.47
+     },
+     {
+      "date": "2026-10-12",
+      "close": 271.32
+     },
+     {
+      "date": "2026-10-13",
+      "close": 271.26
+     },
+     {
+      "date": "2026-10-14",
+      "close": 268.26
+     },
+     {
+      "date": "2026-10-15",
+      "close": 269.15
+     },
+     {
+      "date": "2026-10-16",
+      "close": 266.21
+     },
+     {
+      "date": "2026-10-19",
+      "close": 267.3
+     },
+     {
+      "date": "2026-10-20",
+      "close": 268.06
+     },
+     {
+      "date": "2026-10-21",
+      "close": 269.62
+     },
+     {
+      "date": "2026-10-22",
+      "close": 266.36
+     },
+     {
+      "date": "2026-10-23",
+      "close": 264.99
+     },
+     {
+      "date": "2026-10-26",
+      "close": 266.84
+     },
+     {
+      "date": "2026-10-27",
+      "close": 268.43
+     },
+     {
+      "date": "2026-10-28",
+      "close": 269.18
+     },
+     {
+      "date": "2026-10-29",
+      "close": 268.36
+     },
+     {
+      "date": "2026-10-30",
+      "close": 263.5
+     },
+     {
+      "date": "2026-11-02",
+      "close": 262.17
+     },
+     {
+      "date": "2026-11-03",
+      "close": 263.13
+     },
+     {
+      "date": "2026-11-04",
+      "close": 267.29
+     },
+     {
+      "date": "2026-11-05",
+      "close": 255.65
+     },
+     {
+      "date": "2026-11-06",
+      "close": 256.48
+     },
+     {
+      "date": "2026-11-09",
+      "close": 262.49
+     },
+     {
+      "date": "2026-11-10",
+      "close": 261.51
+     },
+     {
+      "date": "2026-11-11",
+      "close": 264.93
+     },
+     {
+      "date": "2026-11-12",
+      "close": 264.02
+     },
+     {
+      "date": "2026-11-13",
+      "close": 262.98
+     },
+     {
+      "date": "2026-11-16",
+      "close": 257.97
+     },
+     {
+      "date": "2026-11-17",
+      "close": 255.33
+     },
+     {
+      "date": "2026-11-18",
+      "close": 254.77
+     },
+     {
+      "date": "2026-11-19",
+      "close": 249.66
+     },
+     {
+      "date": "2026-11-20",
+      "close": 240.44
+     },
+     {
+      "date": "2026-11-23",
+      "close": 251.8
+     },
+     {
+      "date": "2026-11-24",
+      "close": 250.57
+     },
+     {
+      "date": "2026-11-25",
+      "close": 249.94
+     },
+     {
+      "date": "2026-11-27",
+      "close": 253.93
+     },
+     {
+      "date": "2026-11-30",
+      "close": 255.59
+     },
+     {
+      "date": "2026-12-01",
+      "close": 257.68
+     },
+     {
+      "date": "2026-12-02",
+      "close": 257.61
+     },
+     {
+      "date": "2026-12-03",
+      "close": 257.8
+     },
+     {
+      "date": "2026-12-04",
+      "close": 254.05
+     },
+     {
+      "date": "2026-12-07",
+      "close": 251.47
+     },
+     {
+      "date": "2026-12-08",
+      "close": 252.68
+     },
+     {
+      "date": "2026-12-09",
+      "close": 252.72
+     },
+     {
+      "date": "2026-12-10",
+      "close": 245.36
+     },
+     {
+      "date": "2026-12-11",
+      "close": 246.06
+     },
+     {
+      "date": "2026-12-14",
+      "close": 243.23
+     },
+     {
+      "date": "2026-12-15",
+      "close": 240.08
+     }
+    ],
     "holdCount": null,
     "marketCap": null,
     "netMarginPct": null,
     "news": [],
     "peFwd": null,
     "peTtm": null,
-    "price": null,
+    "price": 240.08,
     "ptConsensus": null,
     "ptHigh": null,
     "ptLow": null,
-    "return1m": null,
-    "return1y": null,
-    "return3m": null,
-    "return5d": null,
-    "return6m": null,
-    "returnYtd": null,
+    "return1m": -8.707886531295161,
+    "return1y": 1.005511380369395,
+    "return3m": -8.711357846305944,
+    "return5d": -4.986544245686241,
+    "return6m": -8.219282819787432,
+    "returnYtd": 0.9927645970048804,
     "revenueGrowthPct": null,
-    "roleLabel": "401(k) holding · Empower",
-    "rsi": null,
+    "roleLabel": "401(k) holding \u00b7 Empower",
+    "rsi": 31.32943255494999,
     "sellCount": null,
     "senti": {
      "covered": false,
@@ -617,11 +1018,12 @@
      "sentimentLatest": null,
      "topSignal": null
     },
-    "sma200": null,
-    "sma50": null,
+    "sma200": 256.56675,
+    "sma50": 260.0464,
     "ticker": "FXAIX",
     "totalAnalysts": null,
-    "unavailableNote": "Drillr does not carry this fund or ticker: no rows in company_snapshot or price_volume_history on this pull. It stays on the watchlist without figures rather than showing invented numbers."
+    "unavailableNote": null,
+    "dataSource": "Fidelity fund NAV via Yahoo Finance"
    },
    {
     "buyCount": null,
@@ -1074,11 +1476,11 @@
      "ratingScore": null,
      "scoreAvg30d": 16.9,
      "scoreLabel": "Bullish",
-     "scoreLatest": 24.6,
-     "scoreTrend": "warming",
-     "sentimentAvg30d": 0.3,
+     "scoreLatest": 4,
+     "scoreTrend": "cooling",
+     "sentimentAvg30d": 0.31,
      "sentimentLabel": "positive",
-     "sentimentLatest": 0.32,
+     "sentimentLatest": 0.25,
      "topSignal": "Inside SCHD: HD (4.3% of the fund) reported a notable KPI change; KO (4.3%) reported a notable KPI change; AMGN (4.3%) reported a notable KPI change. 3 more large holdings also have new insights."
     },
     "sma200": null,
@@ -1536,13 +1938,13 @@
      "ratingLetter": null,
      "ratingPercentile": null,
      "ratingScore": null,
-     "scoreAvg30d": -0.5,
+     "scoreAvg30d": -0.1,
      "scoreLabel": "Neutral",
-     "scoreLatest": -29.3,
-     "scoreTrend": "cooling",
+     "scoreLatest": 5.3,
+     "scoreTrend": "warming",
      "sentimentAvg30d": 0.03,
      "sentimentLabel": "neutral",
-     "sentimentLatest": -0.04,
+     "sentimentLatest": 0.08,
      "topSignal": "Inside VOO: NVDA (7.6% of the fund) drew a burst of analyst rating changes and reported a notable KPI change; MSFT (5.9%) reported a notable KPI change; AMZN (3.6%) drew a burst of analyst rating changes and reported a notable KPI change. 1 more large holding also has new insights."
     },
     "sma200": null,
@@ -2000,13 +2402,13 @@
      "ratingLetter": null,
      "ratingPercentile": null,
      "ratingScore": null,
-     "scoreAvg30d": 14.4,
+     "scoreAvg30d": 14,
      "scoreLabel": "Bullish",
-     "scoreLatest": 11.6,
+     "scoreLatest": -1.1,
      "scoreTrend": "cooling",
-     "sentimentAvg30d": 0.29,
+     "sentimentAvg30d": 0.27,
      "sentimentLabel": "positive",
-     "sentimentLatest": 0.5,
+     "sentimentLatest": 0,
      "topSignal": "Inside VTI: NVDA (6.4% of the fund) drew a burst of analyst rating changes and reported a notable KPI change; MSFT (5.3%) reported a notable KPI change; AMZN (3.2%) drew a burst of analyst rating changes and reported a notable KPI change. 1 more large holding also has new insights."
     },
     "sma200": null,
@@ -2446,7 +2848,33 @@
     "roleLabel": null,
     "rsi": null,
     "sellCount": null,
-    "senti": null,
+    "senti": {
+     "covered": true,
+     "dimensions": [],
+     "insiderBuyDollars": null,
+     "insiderSellDollars": null,
+     "insiderTxCount": null,
+     "lastEpsSurprisePct": null,
+     "nextEarningsDate": null,
+     "nextEarningsTiming": null,
+     "nextEpsEstimate": null,
+     "optionsIvRank": null,
+     "optionsMaxPain": 82,
+     "optionsPutCall": 0.89,
+     "optionsSentiment": null,
+     "ratingAsOf": null,
+     "ratingLetter": null,
+     "ratingPercentile": null,
+     "ratingScore": null,
+     "scoreAvg30d": 10.2,
+     "scoreLabel": "Slightly Bullish",
+     "scoreLatest": -4,
+     "scoreTrend": "cooling",
+     "sentimentAvg30d": 0.19,
+     "sentimentLabel": "positive",
+     "sentimentLatest": -1,
+     "topSignal": null
+    },
     "sma200": null,
     "sma50": null,
     "ticker": "VXUS",
@@ -2459,14 +2887,14 @@
   {
    "companyName": "Applied Materials, Inc.",
    "id": 8,
-   "roleLabel": "Satellite holding · Fidelity brokerage",
+   "roleLabel": "Satellite holding \u00b7 Fidelity brokerage",
    "sortOrder": 0,
    "ticker": "AMAT"
   },
   {
    "companyName": "Fidelity 500 Index Fund",
    "id": 9,
-   "roleLabel": "401(k) holding · Empower",
+   "roleLabel": "401(k) holding \u00b7 Empower",
    "sortOrder": 1,
    "ticker": "FXAIX"
   },
@@ -2498,5 +2926,6 @@
    "sortOrder": 5,
    "ticker": "VXUS"
   }
- ]
+ ],
+ "spaceSavedAt": "2026-12-16T20:50:29.695Z"
 }
