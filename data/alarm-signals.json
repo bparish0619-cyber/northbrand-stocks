@@ -8,7 +8,8 @@
    "asOf": "Dec 14, 2026",
    "status": "Elevated",
    "tone": "watch",
-   "note": "Spiked to 5.01% in mid-September, the kind of spike the classic signal watches for. It was 4.25% in March. A fast-rising 10-year raises the bar every stock has to clear."
+   "note": "Spiked to 5.01% in mid-September, the kind of spike the classic signal watches for. It was 4.25% in March. A fast-rising 10-year raises the bar every stock has to clear.",
+   "threshold": "What would change this: a fall back under 4.25% would settle it. A run through 5.00% would deepen the alarm."
   },
   {
    "label": "Interest rates",
@@ -16,7 +17,8 @@
    "asOf": "Dec 14, 2026",
    "status": "Rising",
    "tone": "watch",
-   "note": "The Fed's effective rate stepped up twice this fall, 3.63% to 3.88% in September, then to 4.14% after the Dec 9 hike put the target range at 4.00 to 4.25%. More rises are signaled for 2027."
+   "note": "The Fed's effective rate stepped up twice this fall, 3.63% to 3.88% in September, then to 4.14% after the Dec 9 hike put the target range at 4.00 to 4.25%. More rises are signaled for 2027.",
+   "threshold": "What would change this: the signal clears when the rate stops rising for a full quarter. Cuts would mean the Fed had reversed course."
   },
   {
    "label": "Valuations (Shiller CAPE)",
@@ -24,7 +26,8 @@
    "asOf": "Dec 2026",
    "status": "Stretched",
    "tone": "high",
-   "note": "The CAPE ratio sits at the 97th percentile of every month since 1881, against a long-run average of 17.8. One softer read: the forward P/E, about 17.5, is below its 10-year average of 19.1."
+   "note": "The CAPE ratio sits at the 97th percentile of every month since 1881, against a long-run average of 17.8. One softer read: the forward P/E, about 17.5, is below its 10-year average of 19.1.",
+   "threshold": "What would change this: under 30 would soften the reading to Full. Under 20 would clear it, a level not seen in well over a decade."
   },
   {
    "label": "Buffett Indicator",
@@ -32,7 +35,8 @@
    "asOf": "Dec 15, 2026",
    "status": "Record zone",
    "tone": "high",
-   "note": "Total US stock market value against GDP. The last full quarter, Q3 2026, closed at 236.8%, just under the Q2 record of 238.6%, against a long-run average near 134%. Buffett called readings near 200% playing with fire."
+   "note": "Total US stock market value against GDP. The last full quarter, Q3 2026, closed at 236.8%, just under the Q2 record of 238.6%, against a long-run average near 134%. Buffett called readings near 200% playing with fire.",
+   "threshold": "What would change this: under 200% steps down to Elevated. The long-run average near 134% is the all-clear zone."
   }
  ]
 }
