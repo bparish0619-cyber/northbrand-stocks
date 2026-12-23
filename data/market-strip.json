@@ -1,25 +1,25 @@
 {
- "asOf": "2026-12-22",
+ "asOf": "2026-12-23",
  "items": [
   {
    "label": "S&P 500",
-   "value": 7318.07,
-   "changePct": -0.4230460538379943,
-   "asOf": "2026-12-22",
+   "value": 7343.11,
+   "changePct": -0.08232631811139202,
+   "asOf": "2026-12-23",
    "fmt": "index"
   },
   {
    "label": "Nasdaq Composite",
-   "value": 24745.98,
-   "changePct": -1.0844457740809887,
-   "asOf": "2026-12-22",
+   "value": 24879.87,
+   "changePct": -0.5492687983547628,
+   "asOf": "2026-12-23",
    "fmt": "index"
   },
   {
    "label": "VIX",
    "value": 17.32,
    "changePct": 1.8823511460248188,
-   "asOf": "2026-12-22",
+   "asOf": "2026-12-23",
    "fmt": "vix"
   }
  ]
