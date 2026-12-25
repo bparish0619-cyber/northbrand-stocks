@@ -50,15 +50,11 @@
     "companyName": "Fidelity 500 Index Fund",
     "consensus": null,
     "dataAvailable": true,
-    "dayChangePct": 0.8265438658637381,
+    "dayChangePct": 0.7182730218214362,
     "dividendYieldPct": null,
     "epsGrowthPct": null,
     "grossMarginPct": null,
     "history": [
-     {
-      "date": "2026-08-04",
-      "close": 268.96
-     },
      {
       "date": "2026-08-05",
       "close": 268.51
@@ -454,6 +450,10 @@
      {
       "date": "2026-12-23",
       "close": 256.17
+     },
+     {
+      "date": "2026-12-24",
+      "close": 258.01
      }
     ],
     "holdCount": null,
@@ -462,19 +462,19 @@
     "news": [],
     "peFwd": null,
     "peTtm": null,
-    "price": 256.17,
+    "price": 258.01,
     "ptConsensus": null,
     "ptHigh": null,
     "ptLow": null,
-    "return1m": 1.7355043685464588,
-    "return1y": 7.264885687965839,
-    "return3m": -4.531733313457298,
-    "return5d": 5.463153561136269,
-    "return6m": -0.031219512195113097,
-    "returnYtd": 7.761231701161031,
+    "return1m": 2.9692301552460387,
+    "return1y": 7.548978741142132,
+    "return3m": -4.334445680385612,
+    "return5d": 2.9322588366711866,
+    "return6m": 0.7300694932458773,
+    "returnYtd": 8.53525155645296,
     "revenueGrowthPct": null,
     "roleLabel": "401(k) holding \u00b7 Empower",
-    "rsi": 54.368284726728504,
+    "rsi": 56.57907886232986,
     "sellCount": null,
     "senti": {
      "covered": false,
@@ -503,8 +503,8 @@
      "sentimentLatest": null,
      "topSignal": null
     },
-    "sma200": 257.02345,
-    "sma50": 257.7614,
+    "sma200": 257.13415000000003,
+    "sma50": 257.5564,
     "ticker": "FXAIX",
     "totalAnalysts": null,
     "unavailableNote": null,
@@ -515,7 +515,7 @@
     "companyName": "Schwab US Dividend Equity ETF",
     "consensus": null,
     "dataAvailable": true,
-    "dayChangePct": 0.91365,
+    "dayChangePct": 0.89829,
     "dividendYieldPct": null,
     "epsGrowthPct": null,
     "grossMarginPct": null,
@@ -917,7 +917,7 @@
       "date": "2026-12-23"
      },
      {
-      "close": 34.8253,
+      "close": 34.82,
       "date": "2026-12-24"
      }
     ],
@@ -927,14 +927,14 @@
     "news": [],
     "peFwd": null,
     "peTtm": null,
-    "price": 34.8253,
+    "price": 34.82,
     "ptConsensus": null,
     "ptHigh": null,
     "ptLow": null,
-    "return1m": -0.18543995414159745,
+    "return1m": -0.20063055316710263,
     "return1y": null,
-    "return3m": 4.863896416741942,
-    "return5d": 3.369842683288815,
+    "return3m": 4.847937368262567,
+    "return5d": 3.3541110121697804,
     "return6m": null,
     "returnYtd": null,
     "revenueGrowthPct": null,
@@ -979,7 +979,7 @@
     "companyName": "VanEck Semiconductor ETF",
     "consensus": null,
     "dataAvailable": true,
-    "dayChangePct": -0.09077223,
+    "dayChangePct": -0.67083,
     "dividendYieldPct": null,
     "epsGrowthPct": null,
     "grossMarginPct": null,
@@ -1381,7 +1381,7 @@
       "date": "2026-12-23"
      },
      {
-      "close": 451.27,
+      "close": 448.65,
       "date": "2026-12-24"
      }
     ],
@@ -1391,14 +1391,14 @@
     "news": [],
     "peFwd": null,
     "peTtm": null,
-    "price": 451.27,
+    "price": 448.65,
     "ptConsensus": null,
     "ptHigh": null,
     "ptLow": null,
-    "return1m": 5.74575278265963,
+    "return1m": 5.1318101933216065,
     "return1y": null,
-    "return3m": -25.60175415457663,
-    "return5d": -3.632442128640978,
+    "return3m": -26.03369823265629,
+    "return5d": -4.19193644827881,
     "return6m": null,
     "returnYtd": null,
     "revenueGrowthPct": null,
@@ -1443,7 +1443,7 @@
     "companyName": "Vanguard S&P 500 ETF",
     "consensus": null,
     "dataAvailable": true,
-    "dayChangePct": 0.71499,
+    "dayChangePct": 0.78325,
     "dividendYieldPct": null,
     "epsGrowthPct": null,
     "grossMarginPct": null,
@@ -1845,7 +1845,7 @@
       "date": "2026-12-23"
      },
      {
-      "close": 680.219,
+      "close": 680.68,
       "date": "2026-12-24"
      }
     ],
@@ -1855,14 +1855,14 @@
     "news": [],
     "peFwd": null,
     "peTtm": null,
-    "price": 680.219,
+    "price": 680.68,
     "ptConsensus": null,
     "ptHigh": null,
     "ptLow": null,
-    "return1m": 2.9527326663740583,
+    "return1m": 3.0225060919313984,
     "return1y": null,
-    "return3m": -4.300989040363524,
-    "return5d": 2.9153491186928004,
+    "return3m": -4.236131628188355,
+    "return5d": 2.985097208563414,
     "return6m": null,
     "returnYtd": null,
     "revenueGrowthPct": null,
@@ -1907,7 +1907,7 @@
     "companyName": "Vanguard Total Stock Market ETF",
     "consensus": null,
     "dataAvailable": true,
-    "dayChangePct": 0.71663,
+    "dayChangePct": 0.72078,
     "dividendYieldPct": null,
     "epsGrowthPct": null,
     "grossMarginPct": null,
@@ -2309,7 +2309,7 @@
       "date": "2026-12-23"
      },
      {
-      "close": 364.705,
+      "close": 364.72,
       "date": "2026-12-24"
      }
     ],
@@ -2319,14 +2319,14 @@
     "news": [],
     "peFwd": null,
     "peTtm": null,
-    "price": 364.705,
+    "price": 364.72,
     "ptConsensus": null,
     "ptHigh": null,
     "ptLow": null,
-    "return1m": 3.0705968799457306,
+    "return1m": 3.0748360841058364,
     "return1y": null,
-    "return3m": -3.96687468731074,
-    "return5d": 2.817794818302266,
+    "return3m": -3.9629249282460366,
+    "return5d": 2.8220236249330677,
     "return6m": null,
     "returnYtd": null,
     "revenueGrowthPct": null,
@@ -2371,7 +2371,7 @@
     "companyName": "Vanguard Total International Stock ETF",
     "consensus": null,
     "dataAvailable": true,
-    "dayChangePct": 0.72473,
+    "dayChangePct": 0.69266,
     "dividendYieldPct": null,
     "epsGrowthPct": null,
     "grossMarginPct": null,
@@ -2773,7 +2773,7 @@
       "date": "2026-12-23"
      },
      {
-      "close": 78.525,
+      "close": 78.5,
       "date": "2026-12-24"
      }
     ],
@@ -2783,14 +2783,14 @@
     "news": [],
     "peFwd": null,
     "peTtm": null,
-    "price": 78.525,
+    "price": 78.5,
     "ptConsensus": null,
     "ptHigh": null,
     "ptLow": null,
-    "return1m": 0.7505773672055627,
+    "return1m": 0.7185014113420651,
     "return1y": null,
-    "return3m": -9.061957151129118,
-    "return5d": -0.006366993505657614,
+    "return3m": -9.090909090909085,
+    "return5d": -0.0382019610340012,
     "return6m": null,
     "returnYtd": null,
     "revenueGrowthPct": null,
@@ -2876,5 +2876,5 @@
    "ticker": "VXUS"
   }
  ],
- "spaceSavedAt": "2026-12-24T17:37:27.235Z"
+ "spaceSavedAt": "2026-12-25T17:38:35.408Z"
 }
