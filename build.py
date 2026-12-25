@@ -35,7 +35,7 @@ import os
 from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(HERE, "data", "snapshot-2026-12-24-open.json")
+DATA_FILE = os.path.join(HERE, "data", "snapshot-2026-12-24-midday.json")
 HISTORY_1Y_FILE = os.path.join(HERE, "data", "history-1y.json")
 MOOD_HISTORY_FILE = os.path.join(HERE, "data", "mood-history.json")
 ALARM_FILE = os.path.join(HERE, "data", "alarm-signals.json")
