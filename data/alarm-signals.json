@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-24",
- "sourceNote": "Readings checked Dec 24, 2026. Yields and the policy rate: FRED via Drillr. CAPE: Robert Shiller's dataset. Buffett Indicator: Federal Reserve Z.1 and BEA via FRED, as compiled by buffettindicator.io and thetrading.tools.",
+ "asOf": "2026-12-25",
+ "sourceNote": "Readings checked Dec 25, 2026. Yields and the policy rate: FRED via Drillr. CAPE: Robert Shiller's dataset. Buffett Indicator: Federal Reserve Z.1 and BEA via FRED, as compiled by buffettindicator.io and thetrading.tools.",
  "signals": [
   {
    "label": "10-year Treasury yield",
