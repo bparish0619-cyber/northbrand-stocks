@@ -50,15 +50,11 @@
     "companyName": "Fidelity 500 Index Fund",
     "consensus": null,
     "dataAvailable": true,
-    "dayChangePct": 0.8265438658637381,
+    "dayChangePct": 0.7182730218214362,
     "dividendYieldPct": null,
     "epsGrowthPct": null,
     "grossMarginPct": null,
     "history": [
-     {
-      "date": "2026-08-04",
-      "close": 268.96
-     },
      {
       "date": "2026-08-05",
       "close": 268.51
@@ -454,6 +450,10 @@
      {
       "date": "2026-12-23",
       "close": 256.17
+     },
+     {
+      "date": "2026-12-24",
+      "close": 258.01
      }
     ],
     "holdCount": null,
@@ -462,19 +462,19 @@
     "news": [],
     "peFwd": null,
     "peTtm": null,
-    "price": 256.17,
+    "price": 258.01,
     "ptConsensus": null,
     "ptHigh": null,
     "ptLow": null,
-    "return1m": 1.7355043685464588,
-    "return1y": 7.264885687965839,
-    "return3m": -4.531733313457298,
-    "return5d": 5.463153561136269,
-    "return6m": -0.031219512195113097,
-    "returnYtd": 7.761231701161031,
+    "return1m": 2.9692301552460387,
+    "return1y": 7.548978741142132,
+    "return3m": -4.334445680385612,
+    "return5d": 2.9322588366711866,
+    "return6m": 0.7300694932458773,
+    "returnYtd": 8.53525155645296,
     "revenueGrowthPct": null,
     "roleLabel": "401(k) holding \u00b7 Empower",
-    "rsi": 54.368284726728504,
+    "rsi": 56.57907886232986,
     "sellCount": null,
     "senti": {
      "covered": false,
@@ -503,8 +503,8 @@
      "sentimentLatest": null,
      "topSignal": null
     },
-    "sma200": 257.02345,
-    "sma50": 257.7614,
+    "sma200": 257.13415000000003,
+    "sma50": 257.5564,
     "ticker": "FXAIX",
     "totalAnalysts": null,
     "unavailableNote": null,
@@ -2876,5 +2876,5 @@
    "ticker": "VXUS"
   }
  ],
- "spaceSavedAt": "2026-12-24T21:08:33.651Z"
+ "spaceSavedAt": "2026-12-25T21:09:39.183Z"
 }
