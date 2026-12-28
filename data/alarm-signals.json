@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-25",
- "sourceNote": "Readings checked Dec 25, 2026. Yields and the policy rate: FRED via Drillr. CAPE: Robert Shiller's dataset. Buffett Indicator: Federal Reserve Z.1 and BEA via FRED, as compiled by buffettindicator.io and thetrading.tools.",
+ "asOf": "2026-12-28",
+ "sourceNote": "Readings checked Dec 28, 2026. Yields and the policy rate: FRED via Drillr. CAPE: Robert Shiller's dataset. Buffett Indicator: Federal Reserve Z.1 and BEA via FRED, as compiled by buffettindicator.io and thetrading.tools.",
  "signals": [
   {
    "label": "10-year Treasury yield",
@@ -8,7 +8,7 @@
    "asOf": "Dec 22, 2026",
    "status": "Elevated",
    "tone": "watch",
-   "note": "At 5.02% on Dec 22, little changed from 4.96% on Sep 22, about three months back. It was 4.39% on Mar 20, about nine months back. A fast-rising 10-year raises the bar every stock has to clear.",
+   "note": "At 5.02% on Dec 22, down from 5.24% on Sep 28, about three months back. It was 4.44% on Mar 27, about nine months back. A fast-rising 10-year raises the bar every stock has to clear.",
    "threshold": "What would change this: a fall back under 4.25% would settle it. A run through 5.00% would deepen the alarm."
   },
   {
@@ -17,7 +17,7 @@
    "asOf": "Dec 22, 2026",
    "status": "Rising",
    "tone": "watch",
-   "note": "The Fed's effective rate stepped up this fall, 3.88% on Sep 22 to 4.14% by Dec 22, after the Dec 9 hike put the target range at 4.00 to 4.25%. It was 3.64% about nine months back. More rises are signaled for 2027.",
+   "note": "The Fed's effective rate stepped up this fall, 3.88% on Sep 28 to 4.14% by Dec 22, after the Dec 9 hike put the target range at 4.00 to 4.25%. It was 3.64% on Mar 28, about nine months back. More rises are signaled for 2027.",
    "threshold": "What would change this: the signal clears when the rate stops rising for a full quarter. Cuts would mean the Fed had reversed course."
   },
   {
