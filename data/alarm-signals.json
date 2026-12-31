@@ -1,23 +1,23 @@
 {
- "asOf": "2026-12-30",
- "sourceNote": "Readings checked Dec 30, 2026. Yields and the policy rate: FRED via Drillr. CAPE: Robert Shiller's dataset. Buffett Indicator: Federal Reserve Z.1 and BEA via FRED, as compiled by buffettindicator.io and thetrading.tools.",
+ "asOf": "2026-12-31",
+ "sourceNote": "Readings checked Dec 31, 2026. Yields and the policy rate: FRED via Drillr. CAPE: Robert Shiller's dataset. Buffett Indicator: Federal Reserve Z.1 and BEA via FRED, as compiled by buffettindicator.io and thetrading.tools.",
  "signals": [
   {
    "label": "10-year Treasury yield",
-   "value": "5.04%",
-   "asOf": "Dec 28, 2026",
+   "value": "5.07%",
+   "asOf": "Dec 29, 2026",
    "status": "Elevated",
    "tone": "watch",
-   "note": "At 5.04% on Dec 28, down from 5.24% on Sep 28, about three months back. It was 4.44% on Mar 27, about nine months back. A fast-rising 10-year raises the bar every stock has to clear.",
+   "note": "At 5.07% on Dec 29, down from 5.29% on Sep 30, about three months back. It was 4.30% on Mar 31, about nine months back. A fast-rising 10-year raises the bar every stock has to clear.",
    "threshold": "What would change this: a fall back under 4.25% would settle it. A run through 5.00% would deepen the alarm."
   },
   {
    "label": "Interest rates",
    "value": "4.14% and rising",
-   "asOf": "Dec 28, 2026",
+   "asOf": "Dec 29, 2026",
    "status": "Rising",
    "tone": "watch",
-   "note": "The Fed's effective rate stepped up this fall, 3.88% on Sep 28 to 4.14% by Dec 28, after the Dec 9 hike put the target range at 4.00 to 4.25%. It was 3.64% on Mar 28, about nine months back. More rises are signaled for 2027.",
+   "note": "The Fed's effective rate stepped up this fall, 3.88% on Sep 30 to 4.14% by Dec 29, after the Dec 9 hike put the target range at 4.00 to 4.25%. It was 3.64% on Mar 31, about nine months back. More rises are signaled for 2027.",
    "threshold": "What would change this: the signal clears when the rate stops rising for a full quarter. Cuts would mean the Fed had reversed course."
   },
   {
@@ -31,11 +31,11 @@
   },
   {
    "label": "Buffett Indicator",
-   "value": "About 229% of GDP",
-   "asOf": "Dec 29, 2026",
+   "value": "About 227% of GDP",
+   "asOf": "Dec 30, 2026",
    "status": "Record zone",
    "tone": "high",
-   "note": "Total US stock market value against GDP. The market-close estimate on Dec 29 was 229%. The last full quarter, Q3 2026, closed at 237%, just under the Q2 record of 239%, against a dot-com peak of 170%. Buffett called readings near 200% playing with fire.",
+   "note": "Total US stock market value against GDP. The market-close estimate on Dec 30 was 227%. The last full quarter, Q3 2026, closed at 237%, just under the Q2 record of 239%, against a dot-com peak of 170%. Buffett called readings near 200% playing with fire.",
    "threshold": "What would change this: under 200% steps down to Elevated. The long-run average near 134% is the all-clear zone."
   }
  ]
