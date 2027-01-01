@@ -11,14 +11,14 @@
   {
    "label": "Nasdaq Composite",
    "value": 24493.17,
-   "changePct": -0.9569513274238384,
+   "changePct": -0.9569434295702561,
    "asOf": "2026-12-31",
    "fmt": "index"
   },
   {
    "label": "VIX",
-   "value": 17.57,
-   "changePct": 4.458977488749816,
+   "value": 17.69,
+   "changePct": 5.172418876446905,
    "asOf": "2026-12-31",
    "fmt": "vix"
   }
